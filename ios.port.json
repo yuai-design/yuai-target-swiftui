@@ -7,24 +7,604 @@
     "Link", "Button", "Input", "Select", "Option", "Checkbox", "Toggle",
     "Form", "List", "Item", "Layer", "Host", "ScrollView", "VirtualList"
   ],
-  "widgets": ["NavigationStack", "Sheet", "TabView"],
+  "widgets": [
+    "NavigationStack",
+    "NavigationSplitView",
+    "NavigationLink",
+    "TabView",
+    "Sheet",
+    "Popover",
+    "Alert",
+    "ConfirmationDialog",
+    "Menu",
+    "ContextMenu",
+    "Toolbar",
+    "SearchField",
+    "ProgressView",
+    "Gauge",
+    "Slider",
+    "Stepper",
+    "DatePicker",
+    "ColorPicker",
+    "Picker",
+    "TextEditor",
+    "SecureField",
+    "DisclosureGroup",
+    "OutlineGroup",
+    "Section",
+    "GroupBox",
+    "LabeledContent",
+    "Divider",
+    "Label",
+    "Image",
+    "AsyncImage",
+    "Symbol",
+    "Canvas",
+    "Grid",
+    "LazyVGrid",
+    "LazyHGrid",
+    "ShareLink",
+    "Inspector",
+    "ContentUnavailableView",
+    "Badge",
+    "Refreshable",
+    "FullScreenCover",
+    "ActionSheet",
+    "BottomSheet",
+    "WheelPicker",
+    "PageTabView",
+    "EditButton",
+    "PhotosPicker"
+  ],
   "components": [
     {
       "name": "NavigationStack",
-      "doc": "iOS SwiftUI navigation stack with native large title bar and back gesture.",
+      "doc": "iOS SwiftUI navigation stack with native large title bar, toolbar placements, and interactive swipe-back gesture.",
       "properties": [
         { "name": "title", "ty": "String", "default": "" },
-        { "name": "largeTitle", "ty": "Bool", "default": true }
+        { "name": "largeTitle", "ty": "Bool", "default": true },
+        { "name": "displayMode", "ty": "String", "default": "automatic" },
+        { "name": "barHidden", "ty": "Bool", "default": false },
+        { "name": "path", "ty": "List(String)", "default": [] }
       ],
-      "events": [],
-      "slots": { "default": true, "named": ["toolbar"] }
+      "events": [
+        { "name": "navigate", "params": [{ "name": "path", "ty": "List(String)" }] },
+        { "name": "pop", "params": [{ "name": "depth", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["toolbar", "title"] }
+    },
+    {
+      "name": "NavigationSplitView",
+      "doc": "iOS adaptive two- or three-column split navigation container that collapses to a stack on compact widths.",
+      "properties": [
+        { "name": "columnVisibility", "ty": "String", "default": "automatic" },
+        { "name": "style", "ty": "String", "default": "automatic" },
+        { "name": "sidebarWidth", "ty": "Int", "default": 320 }
+      ],
+      "events": [
+        { "name": "columnVisibilityChange", "params": [{ "name": "visibility", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["sidebar", "content", "detail"] }
+    },
+    {
+      "name": "NavigationLink",
+      "doc": "SwiftUI navigation push trigger inside NavigationStack or NavigationSplitView.",
+      "properties": [
+        { "name": "value", "ty": "String", "required": true },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "navigate", "params": [{ "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["destination"] }
+    },
+    {
+      "name": "TabView",
+      "doc": "iOS native bottom tab bar container supporting iOS 18 sidebar-adaptable presentation on iPad.",
+      "properties": [
+        { "name": "selection", "ty": "Int", "default": 0 },
+        { "name": "style", "ty": "String", "default": "automatic" },
+        { "name": "tabBarVisibility", "ty": "String", "default": "automatic" }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
     },
     {
       "name": "Sheet",
-      "doc": "iOS modal presentation sheet with detent support.",
+      "doc": "iOS modal presentation sheet with presentation detents, drag indicator, and interactive dismiss control.",
       "properties": [
         { "name": "presented", "ty": "Bool", "required": true },
-        { "name": "detent", "ty": "String", "default": "large" }
+        { "name": "detent", "ty": "String", "default": "large" },
+        { "name": "detents", "ty": "List(String)", "default": ["large"] },
+        { "name": "dragIndicator", "ty": "String", "default": "automatic" },
+        { "name": "interactiveDismissDisabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] },
+        { "name": "detentChange", "params": [{ "name": "detent", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Popover",
+      "doc": "iOS contextual popover anchored to a control, with configurable compact-width adaptation.",
+      "properties": [
+        { "name": "presented", "ty": "Bool", "required": true },
+        { "name": "arrowEdge", "ty": "String", "default": "top" },
+        { "name": "compactAdaptation", "ty": "String", "default": "automatic" }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["anchor"] }
+    },
+    {
+      "name": "Alert",
+      "doc": "iOS native SwiftUI alert dialog with title, optional message, and action buttons.",
+      "properties": [
+        { "name": "presented", "ty": "Bool", "required": true },
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "message", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "action", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["actions", "message"] }
+    },
+    {
+      "name": "ConfirmationDialog",
+      "doc": "iOS SwiftUI confirmation dialog presented as a bottom action list on iPhone or popover on iPad.",
+      "properties": [
+        { "name": "presented", "ty": "Bool", "required": true },
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "message", "ty": "String", "default": "" },
+        { "name": "titleVisibility", "ty": "String", "default": "automatic" }
+      ],
+      "events": [
+        { "name": "action", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["actions", "message"] }
+    },
+    {
+      "name": "Menu",
+      "doc": "iOS native pull-down menu control with optional primary action and nested submenus.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "systemImage", "ty": "String", "default": "" },
+        { "name": "order", "ty": "String", "default": "automatic" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "primaryAction", "params": [] },
+        { "name": "select", "params": [{ "name": "id", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["label"] }
+    },
+    {
+      "name": "ContextMenu",
+      "doc": "iOS long-press contextual menu wrapper supporting an optional rich preview view.",
+      "properties": [
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "id", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["menu", "preview"] }
+    },
+    {
+      "name": "Toolbar",
+      "doc": "iOS navigation bar, bottom bar, and keyboard accessory toolbar item container.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "visibility", "ty": "String", "default": "automatic" },
+        { "name": "role", "ty": "String", "default": "automatic" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["leading", "principal", "trailing", "bottom", "keyboard"] }
+    },
+    {
+      "name": "SearchField",
+      "doc": "iOS native SwiftUI searchable bar integrated into the navigation bar with suggestions and scopes.",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "prompt", "ty": "String", "default": "Search" },
+        { "name": "placement", "ty": "String", "default": "automatic" },
+        { "name": "presented", "ty": "Bool", "default": false },
+        { "name": "scope", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "text", "ty": "String" }] },
+        { "name": "submit", "params": [{ "name": "text", "ty": "String" }] },
+        { "name": "scopeChange", "params": [{ "name": "scope", "ty": "String" }] },
+        { "name": "cancel", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["suggestions", "scopes"] }
+    },
+    {
+      "name": "ProgressView",
+      "doc": "SwiftUI progress indicator supporting determinate linear bars and indeterminate activity spinners.",
+      "properties": [
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "total", "ty": "Float", "default": 1.0 },
+        { "name": "indeterminate", "ty": "Bool", "default": false },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "style", "ty": "String", "default": "automatic" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["label", "currentValueLabel"] }
+    },
+    {
+      "name": "Gauge",
+      "doc": "SwiftUI bounded value gauge supporting linear and circular capacity styles.",
+      "properties": [
+        { "name": "value", "ty": "Float", "required": true },
+        { "name": "min", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 1.0 },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "style", "ty": "String", "default": "automatic" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["label", "currentValueLabel", "minimumValueLabel", "maximumValueLabel"] }
+    },
+    {
+      "name": "Slider",
+      "doc": "SwiftUI continuous or stepped range slider control.",
+      "properties": [
+        { "name": "value", "ty": "Float", "required": true },
+        { "name": "min", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 1.0 },
+        { "name": "step", "ty": "Float", "default": 0.0 },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "value", "ty": "Float" }] },
+        { "name": "editingChanged", "params": [{ "name": "editing", "ty": "Bool" }] }
+      ],
+      "slots": { "default": false, "named": ["label", "minimumValueLabel", "maximumValueLabel"] }
+    },
+    {
+      "name": "Stepper",
+      "doc": "SwiftUI numeric increment/decrement stepper control.",
+      "properties": [
+        { "name": "value", "ty": "Float", "required": true },
+        { "name": "min", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 100.0 },
+        { "name": "step", "ty": "Float", "default": 1.0 },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "value", "ty": "Float" }] },
+        { "name": "increment", "params": [] },
+        { "name": "decrement", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["label"] }
+    },
+    {
+      "name": "DatePicker",
+      "doc": "iOS native SwiftUI date and time picker supporting compact, graphical, and wheel styles.",
+      "properties": [
+        { "name": "value", "ty": "String", "required": true },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "displayedComponents", "ty": "String", "default": "dateAndTime" },
+        { "name": "style", "ty": "String", "default": "automatic" },
+        { "name": "minDate", "ty": "String", "default": "" },
+        { "name": "maxDate", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["label"] }
+    },
+    {
+      "name": "ColorPicker",
+      "doc": "iOS native system color picker control opening the iOS color sheet.",
+      "properties": [
+        { "name": "value", "ty": "String", "required": true },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "supportsOpacity", "ty": "Bool", "default": true },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "color", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["label"] }
+    },
+    {
+      "name": "Picker",
+      "doc": "iOS SwiftUI selection picker supporting menu, segmented, inline, navigationLink, wheel, and palette styles.",
+      "properties": [
+        { "name": "selection", "ty": "String", "required": true },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "style", "ty": "String", "default": "automatic" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "selection", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["label"] }
+    },
+    {
+      "name": "TextEditor",
+      "doc": "SwiftUI scrollable multi-line editable text view.",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false },
+        { "name": "autocorrection", "ty": "Bool", "default": true },
+        { "name": "scrollContentBackground", "ty": "String", "default": "automatic" }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "text", "ty": "String" }] },
+        { "name": "focus", "params": [] },
+        { "name": "blur", "params": [] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "SecureField",
+      "doc": "SwiftUI masked text field for passwords and sensitive credentials.",
+      "properties": [
+        { "name": "value", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "textContentType", "ty": "String", "default": "password" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "submit", "params": [{ "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["label"] }
+    },
+    {
+      "name": "DisclosureGroup",
+      "doc": "SwiftUI expandable disclosure container with an animated chevron toggle.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "expanded", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "toggle", "params": [{ "name": "expanded", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["label"] }
+    },
+    {
+      "name": "OutlineGroup",
+      "doc": "SwiftUI recursive hierarchical outline tree view for nested item collections.",
+      "properties": [
+        { "name": "items", "ty": "List(Any)", "required": true },
+        { "name": "childrenKey", "ty": "String", "default": "children" },
+        { "name": "selection", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "expandChange", "params": [{ "name": "id", "ty": "String" }, { "name": "expanded", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Section",
+      "doc": "SwiftUI grouped content section with optional header, footer, and iOS 17+ collapsible support.",
+      "properties": [
+        { "name": "header", "ty": "String", "default": "" },
+        { "name": "footer", "ty": "String", "default": "" },
+        { "name": "collapsible", "ty": "Bool", "default": false },
+        { "name": "expanded", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "toggle", "params": [{ "name": "expanded", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["header", "footer"] }
+    },
+    {
+      "name": "GroupBox",
+      "doc": "SwiftUI styled grouped container with an optional title label.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["label"] }
+    },
+    {
+      "name": "LabeledContent",
+      "doc": "SwiftUI semantic key-value row aligning a label with its value or trailing control.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "value", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["label"] }
+    },
+    {
+      "name": "Divider",
+      "doc": "SwiftUI hairline visual separator line.",
+      "properties": [],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Label",
+      "doc": "SwiftUI standard icon-and-title pairing supporting SF Symbols and adaptive label styles.",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "systemImage", "ty": "String", "default": "" },
+        { "name": "style", "ty": "String", "default": "automatic" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["icon", "title"] }
+    },
+    {
+      "name": "Image",
+      "doc": "SwiftUI bundled or local image view with content mode and rendering mode controls.",
+      "properties": [
+        { "name": "src", "ty": "String", "required": true },
+        { "name": "alt", "ty": "String", "default": "" },
+        { "name": "resizable", "ty": "Bool", "default": true },
+        { "name": "contentMode", "ty": "String", "default": "fit" },
+        { "name": "renderingMode", "ty": "String", "default": "original" },
+        { "name": "interpolation", "ty": "String", "default": "medium" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "AsyncImage",
+      "doc": "SwiftUI asynchronously loaded remote URL image with placeholder and failure slots.",
+      "properties": [
+        { "name": "url", "ty": "String", "required": true },
+        { "name": "alt", "ty": "String", "default": "" },
+        { "name": "scale", "ty": "Float", "default": 1.0 },
+        { "name": "contentMode", "ty": "String", "default": "fit" }
+      ],
+      "events": [
+        { "name": "load", "params": [] },
+        { "name": "error", "params": [{ "name": "message", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["placeholder", "failure"] }
+    },
+    {
+      "name": "Symbol",
+      "doc": "SwiftUI SF Symbols vector glyph with rendering mode, variant, variable value, and iOS 17+ symbol effects.",
+      "properties": [
+        { "name": "name", "ty": "String", "required": true },
+        { "name": "renderingMode", "ty": "String", "default": "monochrome" },
+        { "name": "variant", "ty": "String", "default": "none" },
+        { "name": "scale", "ty": "String", "default": "medium" },
+        { "name": "weight", "ty": "String", "default": "regular" },
+        { "name": "variableValue", "ty": "Float", "default": 1.0 },
+        { "name": "effect", "ty": "String", "default": "none" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Canvas",
+      "doc": "SwiftUI immediate-mode 2D CoreGraphics drawing surface with optional embedded view symbols.",
+      "properties": [
+        { "name": "opaque", "ty": "Bool", "default": false },
+        { "name": "colorMode", "ty": "String", "default": "nonLinear" },
+        { "name": "rendersAsynchronously", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "draw", "params": [{ "name": "width", "ty": "Float" }, { "name": "height", "ty": "Float" }] },
+        { "name": "tap", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": ["symbols"] }
+    },
+    {
+      "name": "Grid",
+      "doc": "SwiftUI static two-dimensional aligned grid layout container.",
+      "properties": [
+        { "name": "alignment", "ty": "String", "default": "center" },
+        { "name": "horizontalSpacing", "ty": "Float", "default": 8.0 },
+        { "name": "verticalSpacing", "ty": "Float", "default": 8.0 }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "LazyVGrid",
+      "doc": "SwiftUI lazily materialized vertical multi-column grid layout.",
+      "properties": [
+        { "name": "columns", "ty": "Int", "default": 2 },
+        { "name": "minItemWidth", "ty": "Float", "default": 0.0 },
+        { "name": "spacing", "ty": "Float", "default": 8.0 },
+        { "name": "columnSpacing", "ty": "Float", "default": 8.0 },
+        { "name": "alignment", "ty": "String", "default": "center" },
+        { "name": "pinnedViews", "ty": "String", "default": "none" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "LazyHGrid",
+      "doc": "SwiftUI lazily materialized horizontal multi-row grid layout.",
+      "properties": [
+        { "name": "rows", "ty": "Int", "default": 2 },
+        { "name": "minItemHeight", "ty": "Float", "default": 0.0 },
+        { "name": "spacing", "ty": "Float", "default": 8.0 },
+        { "name": "rowSpacing", "ty": "Float", "default": 8.0 },
+        { "name": "alignment", "ty": "String", "default": "center" },
+        { "name": "pinnedViews", "ty": "String", "default": "none" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "ShareLink",
+      "doc": "iOS native SwiftUI share button presenting the system activity share sheet.",
+      "properties": [
+        { "name": "item", "ty": "String", "required": true },
+        { "name": "subject", "ty": "String", "default": "" },
+        { "name": "message", "ty": "String", "default": "" },
+        { "name": "label", "ty": "String", "default": "Share" },
+        { "name": "systemImage", "ty": "String", "default": "square.and.arrow.up" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["preview"] }
+    },
+    {
+      "name": "Inspector",
+      "doc": "iOS 17+ SwiftUI trailing inspector container that adapts to a sheet on compact widths and a column on iPad.",
+      "properties": [
+        { "name": "presented", "ty": "Bool", "required": true },
+        { "name": "columnWidth", "ty": "Int", "default": 320 },
+        { "name": "minWidth", "ty": "Int", "default": 240 },
+        { "name": "maxWidth", "ty": "Int", "default": 440 }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["inspector"] }
+    },
+    {
+      "name": "ContentUnavailableView",
+      "doc": "iOS 17+ SwiftUI empty-state, search-empty, or error placeholder view.",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "systemImage", "ty": "String", "default": "" },
+        { "name": "description", "ty": "String", "default": "" },
+        { "name": "searchQuery", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["actions", "description", "label"] }
+    },
+    {
+      "name": "Badge",
+      "doc": "SwiftUI numeric or text badge attachment for list rows and tab items with iOS 17+ prominence control.",
+      "properties": [
+        { "name": "count", "ty": "Int", "default": 0 },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "prominence", "ty": "String", "default": "standard" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Refreshable",
+      "doc": "iOS pull-to-refresh container wrapper powered by SwiftUI's refreshable modifier.",
+      "properties": [
+        { "name": "refreshing", "ty": "Bool", "default": false },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "refresh", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "FullScreenCover",
+      "doc": "iOS full-screen modal presentation covering the entire viewport.",
+      "properties": [
+        { "name": "presented", "ty": "Bool", "required": true },
+        { "name": "animated", "ty": "Bool", "default": true }
       ],
       "events": [
         { "name": "dismiss", "params": [] }
@@ -32,13 +612,87 @@
       "slots": { "default": true, "named": [] }
     },
     {
-      "name": "TabView",
-      "doc": "iOS native bottom tab bar container.",
+      "name": "ActionSheet",
+      "doc": "iOS bottom action sheet displaying contextual standard, destructive, and cancel actions.",
       "properties": [
-        { "name": "selection", "ty": "Int", "default": 0 }
+        { "name": "presented", "ty": "Bool", "required": true },
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "message", "ty": "String", "default": "" }
       ],
       "events": [
-        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] }
+        { "name": "action", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["actions"] }
+    },
+    {
+      "name": "BottomSheet",
+      "doc": "iOS interactive multi-detent bottom drawer supporting background pass-through interaction and custom corner radius.",
+      "properties": [
+        { "name": "presented", "ty": "Bool", "required": true },
+        { "name": "detent", "ty": "String", "default": "medium" },
+        { "name": "detents", "ty": "List(String)", "default": ["medium", "large"] },
+        { "name": "dragIndicator", "ty": "String", "default": "visible" },
+        { "name": "backgroundInteraction", "ty": "String", "default": "disabled" },
+        { "name": "interactiveDismissDisabled", "ty": "Bool", "default": false },
+        { "name": "cornerRadius", "ty": "Float", "default": 16.0 }
+      ],
+      "events": [
+        { "name": "detentChange", "params": [{ "name": "detent", "ty": "String" }] },
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["header"] }
+    },
+    {
+      "name": "WheelPicker",
+      "doc": "iOS native spinning wheel selector control.",
+      "properties": [
+        { "name": "selection", "ty": "String", "required": true },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "selection", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "PageTabView",
+      "doc": "iOS horizontal swipeable page carousel with optional page indicator dots.",
+      "properties": [
+        { "name": "selection", "ty": "Int", "default": 0 },
+        { "name": "indexDisplayMode", "ty": "String", "default": "automatic" },
+        { "name": "backgroundDisplayMode", "ty": "String", "default": "automatic" }
+      ],
+      "events": [
+        { "name": "pageChange", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "EditButton",
+      "doc": "iOS native Edit/Done button toggling SwiftUI edit mode for list reordering, deletion, and multi-selection.",
+      "properties": [
+        { "name": "editing", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "toggle", "params": [{ "name": "editing", "ty": "Bool" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "PhotosPicker",
+      "doc": "iOS native PhotosUI system photo and video library picker.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "Choose Photos" },
+        { "name": "maxSelectionCount", "ty": "Int", "default": 1 },
+        { "name": "matching", "ty": "String", "default": "images" },
+        { "name": "selectionBehavior", "ty": "String", "default": "default" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "items", "ty": "List(String)" }] },
+        { "name": "cancel", "params": [] }
       ],
       "slots": { "default": true, "named": [] }
     }
