@@ -1,0 +1,875 @@
+// Yuai Direct-Binding Target Manifest for Apple iOS (SwiftUI)
+// Universal single-file manifest: authentic SwiftUI iOS platform surface + `module std` adapters.
+
+port ios {
+  form: mobile
+  capabilities: [touch, safe_area, rich_layout]
+  protocols: [a11y, focus]
+
+  // Universal SwiftUI View modifier properties & events
+  global property id: String = null
+  global property disabled: Bool = false
+  global property hidden: Bool = false
+
+  global event click()
+  global event tap()
+  global event longPress()
+  global event appear()
+  global event disappear()
+  global event focus()
+  global event blur()
+
+  // Authentic SwiftUI style value types
+  style_type Points = dimension(pt, px, %)
+  style_type Material = ultra-thin | thin | regular | thick | ultra-thick | bar
+  style_type FontDesign = default | serif | rounded | monospaced
+  style_type FontWeight = ultra-light | thin | light | regular | medium | semibold | bold | heavy | black | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900
+  style_type TextStyle = large-title | title | title2 | title3 | headline | subheadline | body | callout | footnote | caption | caption2
+  style_type Alignment = leading | center | trailing | top | bottom | top-leading | top-trailing | bottom-leading | bottom-trailing
+  style_type TextAlign = leading | center | trailing | left | right
+  style_type BorderStyle = solid | dashed | dotted | none
+  style_type CornerStyle = circular | continuous
+  style_type ClipShape = rectangle | rounded-rectangle | capsule | circle | ellipse | container-relative
+  style_type ColorScheme = light | dark | system
+  style_type BlendMode = normal | multiply | screen | overlay | darken | lighten | color-dodge | color-burn | soft-light | hard-light | difference | exclusion | hue | saturation | color | luminosity | plus-darker | plus-lighter
+  style_type ControlSize = mini | small | regular | large | extra-large
+  style_type ButtonStyle = automatic | plain | bordered | bordered-prominent | borderless
+  style_type ListStyle = automatic | plain | inset | grouped | inset-grouped | sidebar
+  style_type TruncationMode = head | middle | tail
+  style_type ScrollIndicators = automatic | visible | hidden
+  style_type SubmitLabel = done | go | send | join | route | search | return | next | continue
+  style_type DynamicType = x-small | small | medium | large | x-large | xx-large | xxx-large | accessibility1 | accessibility2 | accessibility3 | accessibility4 | accessibility5
+  style_type SafeAreaEdges = all | top | bottom | leading | trailing | horizontal | vertical | none
+
+  // iOS-only style value types
+  style_type HapticFeedback = impact-light | impact-medium | impact-heavy | impact-soft | impact-rigid | selection | success | warning | error | none
+  style_type KeyboardType = default | ascii | numbers-and-punctuation | url | number-pad | phone-pad | name-phone-pad | email | decimal-pad | twitter | web-search
+  style_type Autocapitalization = none | words | sentences | characters
+  style_type HoverEffect = automatic | highlight | lift
+  style_type PresentationDetent = medium | large | fraction | height
+
+  // SwiftUI style groups
+  style_group view_frame {
+    padding: Points;
+    padding-top: Points;
+    padding-right: Points;
+    padding-bottom: Points;
+    padding-left: Points;
+    padding-horizontal: Points;
+    padding-vertical: Points;
+    margin: Points;
+    margin-top: Points;
+    margin-right: Points;
+    margin-bottom: Points;
+    margin-left: Points;
+    margin-horizontal: Points;
+    margin-vertical: Points;
+    width: Points;
+    height: Points;
+    min-width: Points;
+    min-height: Points;
+    max-width: Points;
+    max-height: Points;
+    aspect-ratio: any;
+    layout-priority: number;
+    fixed-size: none | horizontal | vertical | both;
+    align-self: Alignment;
+    z-index: number;
+    offset: Points;
+    offset-x: Points;
+    offset-y: Points;
+    position: relative | absolute;
+    visibility: visible | hidden;
+    safe-area: SafeAreaEdges;
+    ignores-safe-area: SafeAreaEdges;
+  }
+
+  style_group stack_layout {
+    gap: Points;
+    row-gap: Points;
+    column-gap: Points;
+    align-items: Alignment;
+    justify-content: flex-start | center | flex-end | space-between | space-around | space-evenly;
+    flex: any;
+    flex-grow: number(0..);
+    flex-shrink: number(0..);
+    flex-basis: Points;
+    flex-direction: row | column;
+    flex-wrap: nowrap | wrap;
+    display: flex | grid | block | none;
+    grid-template-columns: any;
+    overflow: visible | hidden | scroll | auto;
+    overflow-x: visible | hidden | scroll | auto;
+    overflow-y: visible | hidden | scroll | auto;
+  }
+
+  style_group visual_surface {
+    color: color;
+    background: color;
+    background-color: color;
+    tint: color;
+    accent-color: color;
+    material: Material;
+    color-scheme: ColorScheme;
+    blend-mode: BlendMode;
+    border: any;
+    border-color: color;
+    border-width: Points;
+    border-style: BorderStyle;
+    border-top: any;
+    border-right: any;
+    border-bottom: any;
+    border-left: any;
+    corner-radius: Points;
+    border-radius: Points;
+    border-top-left-radius: Points;
+    border-top-right-radius: Points;
+    border-bottom-left-radius: Points;
+    border-bottom-right-radius: Points;
+    corner-style: CornerStyle;
+    clip-shape: ClipShape;
+    opacity: number(0..1);
+    blur: Points;
+    shadow: any;
+    brightness: number(-1..1);
+    contrast: number(0..);
+    saturation: number(0..);
+    grayscale: number(0..1);
+    hue-rotate: any;
+    scale: number(0..);
+    scale-x: number(0..);
+    scale-y: number(0..);
+    rotation: any;
+    transform: any;
+    animation: any;
+    transition: any;
+    pointer-events: auto | none;
+  }
+
+  style_group typography {
+    font-family: string;
+    font-weight: FontWeight;
+    font-size: Points;
+    font-style: normal | italic;
+    font-design: FontDesign;
+    font-variant-numeric: normal | monospaced-digits | tabular-nums;
+    text-style: TextStyle;
+    line-height: Points;
+    line-spacing: Points;
+    letter-spacing: Points;
+    kerning: Points;
+    text-align: TextAlign;
+    text-decoration: none | underline | line-through;
+    text-transform: none | uppercase | lowercase | capitalize;
+    white-space: normal | nowrap | pre | pre-wrap;
+    text-overflow: clip | ellipsis;
+    line-limit: number(1..);
+    truncation-mode: TruncationMode;
+    baseline-offset: Points;
+    minimum-scale-factor: number(0..1);
+    text-selection: enabled | disabled;
+    dynamic-type: DynamicType;
+  }
+
+  style_group control_style {
+    control-size: ControlSize;
+    button-style: ButtonStyle;
+    submit-label: SubmitLabel;
+  }
+
+  style_group scroll_container {
+    scroll-indicators: ScrollIndicators;
+    list-style: ListStyle;
+  }
+
+  // iOS-only style groups
+  style_group ios_interaction {
+    haptic: HapticFeedback;
+    hover-effect: HoverEffect;
+    status-bar-hidden: true | false;
+  }
+
+  style_group ios_text_input {
+    keyboard-type: KeyboardType;
+    autocapitalization: Autocapitalization;
+  }
+
+  style_group ios_sheet {
+    presentation-detents: PresentationDetent;
+  }
+
+  // ---- Layout & Stacks ----
+
+  provides component VStack {
+    doc: "SwiftUI vertical stack arranging child views in a vertical line."
+    styles: [view_frame, stack_layout, visual_surface, typography, ios_interaction]
+    property alignment: String = "center"
+    property spacing: Float = 8.0
+    slot default
+  }
+
+  provides component HStack {
+    doc: "SwiftUI horizontal stack arranging child views in a horizontal line."
+    styles: [view_frame, stack_layout, visual_surface, typography, ios_interaction]
+    property alignment: String = "center"
+    property spacing: Float = 8.0
+    slot default
+  }
+
+  provides component ZStack {
+    doc: "SwiftUI overlay stack aligning child views along both axes."
+    styles: [view_frame, stack_layout, visual_surface, typography, ios_interaction]
+    property alignment: String = "center"
+    slot default
+  }
+
+  provides component LazyVStack {
+    doc: "SwiftUI lazily materialized vertical stack creating child views on demand."
+    styles: [view_frame, stack_layout, visual_surface, typography, ios_interaction]
+    property alignment: String = "center"
+    property spacing: Float = 8.0
+    property pinnedViews: String = "none"
+    slot default
+  }
+
+  provides component LazyHStack {
+    doc: "SwiftUI lazily materialized horizontal stack creating child views on demand."
+    styles: [view_frame, stack_layout, visual_surface, typography, ios_interaction]
+    property alignment: String = "center"
+    property spacing: Float = 8.0
+    property pinnedViews: String = "none"
+    slot default
+  }
+
+  provides component LazyVGrid {
+    doc: "SwiftUI lazily materialized vertical multi-column grid layout."
+    styles: [view_frame, stack_layout, visual_surface, ios_interaction]
+    property columns: Int = 2
+    property minItemWidth: Float = 0.0
+    property spacing: Float = 8.0
+    property columnSpacing: Float = 8.0
+    property alignment: String = "center"
+    property pinnedViews: String = "none"
+    slot default
+  }
+
+  provides component LazyHGrid {
+    doc: "SwiftUI lazily materialized horizontal multi-row grid layout."
+    styles: [view_frame, stack_layout, visual_surface, ios_interaction]
+    property rows: Int = 2
+    property minItemHeight: Float = 0.0
+    property spacing: Float = 8.0
+    property rowSpacing: Float = 8.0
+    property alignment: String = "center"
+    property pinnedViews: String = "none"
+    slot default
+  }
+
+  provides component Grid {
+    doc: "SwiftUI static two-dimensional aligned grid layout container."
+    styles: [view_frame, stack_layout, visual_surface, ios_interaction]
+    property alignment: String = "center"
+    property horizontalSpacing: Float = 8.0
+    property verticalSpacing: Float = 8.0
+    slot default
+  }
+
+  provides component GridRow {
+    doc: "SwiftUI horizontal row of cells inside a Grid container."
+    styles: [view_frame, stack_layout, visual_surface]
+    property alignment: String = "center"
+    slot default
+  }
+
+  provides component Spacer {
+    doc: "SwiftUI flexible empty space expanding along the major axis of its containing stack."
+    styles: [view_frame]
+    property minLength: Float = 0.0
+    slot none
+  }
+
+  provides component Divider {
+    doc: "SwiftUI hairline visual separator line."
+    styles: [view_frame, visual_surface]
+    slot none
+  }
+
+  // ---- Containers & Collections ----
+
+  provides component ScrollView {
+    doc: "SwiftUI scrollable viewport supporting vertical, horizontal, or bidirectional axes."
+    styles: [view_frame, stack_layout, visual_surface, scroll_container, ios_interaction]
+    property axes: String = "vertical"
+    property showsIndicators: Bool = true
+    slot default
+  }
+
+  provides component List {
+    doc: "iOS SwiftUI scrollable list presenting rows in plain, inset, grouped, insetGrouped, or sidebar styles."
+    styles: [view_frame, stack_layout, visual_surface, typography, scroll_container, ios_interaction]
+    property selection: String = ""
+    property style: String = "automatic"
+    event select(selection: String)
+    event refresh()
+    slot default
+  }
+
+  provides component Form {
+    doc: "iOS SwiftUI grouped container for data-entry controls with native Settings appearance."
+    styles: [view_frame, stack_layout, visual_surface, typography, scroll_container, ios_interaction]
+    property style: String = "automatic"
+    event submit()
+    slot default
+  }
+
+  provides component Section {
+    doc: "SwiftUI grouped content section with optional header, footer, and iOS 17+ collapsible support."
+    styles: [view_frame, stack_layout, visual_surface, typography]
+    property header: String = ""
+    property footer: String = ""
+    property collapsible: Bool = false
+    property expanded: Bool = true
+    event toggle(expanded: Bool)
+    slot default
+    slot header
+    slot footer
+  }
+
+  provides component Group {
+    doc: "SwiftUI transparent grouping container for applying shared modifiers without affecting layout."
+    styles: [view_frame, visual_surface, typography, ios_interaction]
+    slot default
+  }
+
+  provides component GroupBox {
+    doc: "SwiftUI styled grouped container with an optional title label."
+    styles: [view_frame, stack_layout, visual_surface, typography, ios_interaction]
+    property label: String = ""
+    slot default
+    slot label
+  }
+
+  provides component LabeledContent {
+    doc: "SwiftUI semantic key-value row aligning a label with its value or trailing control."
+    styles: [view_frame, visual_surface, typography, ios_interaction]
+    property label: String = ""
+    property value: String = ""
+    slot default
+    slot label
+  }
+
+  provides component DisclosureGroup {
+    doc: "SwiftUI expandable disclosure container with an animated chevron toggle."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property label: String = ""
+    property expanded: Bool = false
+    event toggle(expanded: Bool)
+    slot default
+    slot label
+  }
+
+  provides component OutlineGroup {
+    doc: "SwiftUI recursive hierarchical outline tree view for nested item collections."
+    styles: [view_frame, visual_surface, typography, ios_interaction]
+    property items: List(Any)
+    property childrenKey: String = "children"
+    property selection: String = ""
+    event select(id: String)
+    event expandChange(id: String, expanded: Bool)
+    slot default
+  }
+
+  provides component ContentUnavailableView {
+    doc: "iOS 17+ SwiftUI empty-state, search-empty, or error placeholder view."
+    styles: [view_frame, visual_surface, typography, ios_interaction]
+    property title: String
+    property systemImage: String = ""
+    property description: String = ""
+    property searchQuery: String = ""
+    slot actions
+    slot description
+    slot label
+  }
+
+  provides component TimelineView {
+    doc: "SwiftUI container that re-evaluates its content on an animation, periodic, or everyMinute schedule."
+    styles: [view_frame, visual_surface, ios_interaction]
+    property schedule: String = "periodic"
+    property interval: Float = 1.0
+    property paused: Bool = false
+    event tick(timestamp: Float)
+    slot default
+  }
+
+  // ---- Text, Media & Graphics ----
+
+  provides component Text {
+    doc: "SwiftUI view displaying one or more lines of styled read-only text."
+    styles: [view_frame, visual_surface, typography, ios_interaction]
+    property content: String = ""
+    property verbatim: Bool = false
+    slot default
+  }
+
+  provides component Label {
+    doc: "SwiftUI standard icon-and-title pairing supporting SF Symbols and adaptive label styles."
+    styles: [view_frame, visual_surface, typography, ios_interaction]
+    property title: String
+    property systemImage: String = ""
+    property style: String = "automatic"
+    slot icon
+    slot title
+  }
+
+  provides component Image {
+    doc: "SwiftUI bundled image or SF Symbol view with content mode and rendering mode controls."
+    styles: [view_frame, visual_surface, ios_interaction]
+    style object-fit: fill | contain | cover;
+    property src: String = ""
+    property systemName: String = ""
+    property alt: String = ""
+    property resizable: Bool = true
+    property contentMode: String = "fit"
+    property renderingMode: String = "original"
+    property interpolation: String = "medium"
+    slot none
+  }
+
+  provides component AsyncImage {
+    doc: "SwiftUI asynchronously loaded remote URL image with placeholder and failure slots."
+    styles: [view_frame, visual_surface, ios_interaction]
+    style object-fit: fill | contain | cover;
+    property url: String
+    property alt: String = ""
+    property scale: Float = 1.0
+    property contentMode: String = "fit"
+    event load()
+    event error(message: String)
+    slot placeholder
+    slot failure
+  }
+
+  provides component Canvas {
+    doc: "SwiftUI immediate-mode 2D CoreGraphics drawing surface with optional embedded view symbols."
+    styles: [view_frame, visual_surface, ios_interaction]
+    property opaque: Bool = false
+    property colorMode: String = "nonLinear"
+    property rendersAsynchronously: Bool = false
+    event draw(width: Float, height: Float)
+    slot symbols
+  }
+
+  // ---- Controls & Inputs ----
+
+  provides component Button {
+    doc: "SwiftUI control that initiates an action when tapped."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property title: String = ""
+    property systemImage: String = ""
+    property role: String = "none"
+    event action()
+    slot default
+  }
+
+  provides component Link {
+    doc: "SwiftUI control for opening a destination URL."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property destination: String
+    property title: String = ""
+    slot default
+  }
+
+  provides component ShareLink {
+    doc: "iOS native SwiftUI share button presenting the system activity share sheet."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property item: String
+    property subject: String = ""
+    property message: String = ""
+    property label: String = "Share"
+    property systemImage: String = "square.and.arrow.up"
+    slot default
+    slot preview
+  }
+
+  provides component TextField {
+    doc: "SwiftUI single-line editable text input control."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction, ios_text_input]
+    property text: String = ""
+    property prompt: String = ""
+    property axis: String = "horizontal"
+    property style: String = "automatic"
+    event input(value: String)
+    event change(text: String)
+    event submit(text: String)
+    slot label
+  }
+
+  provides component SecureField {
+    doc: "SwiftUI masked text field for passwords and sensitive credentials."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction, ios_text_input]
+    property value: String = ""
+    property placeholder: String = ""
+    property textContentType: String = "password"
+    event input(value: String)
+    event change(value: String)
+    event submit(value: String)
+    slot label
+  }
+
+  provides component TextEditor {
+    doc: "SwiftUI scrollable multi-line editable text view."
+    styles: [view_frame, visual_surface, typography, scroll_container, ios_interaction, ios_text_input]
+    property text: String = ""
+    property placeholder: String = ""
+    property autocorrection: Bool = true
+    property scrollContentBackground: String = "automatic"
+    event input(value: String)
+    event change(text: String)
+    slot none
+  }
+
+  provides component Toggle {
+    doc: "SwiftUI switch or button control toggling a boolean state."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property isOn: Bool = false
+    property label: String = ""
+    property systemImage: String = ""
+    property style: String = "automatic"
+    event change(isOn: Bool)
+    slot default
+    slot label
+  }
+
+  provides component Slider {
+    doc: "SwiftUI continuous or stepped range slider control."
+    styles: [view_frame, visual_surface, control_style, ios_interaction]
+    property value: Float
+    property min: Float = 0.0
+    property max: Float = 1.0
+    property step: Float = 0.0
+    property label: String = ""
+    event change(value: Float)
+    event editingChanged(editing: Bool)
+    slot label
+    slot minimumValueLabel
+    slot maximumValueLabel
+  }
+
+  provides component Stepper {
+    doc: "SwiftUI numeric increment/decrement stepper control."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property value: Float
+    property min: Float = 0.0
+    property max: Float = 100.0
+    property step: Float = 1.0
+    property label: String = ""
+    event change(value: Float)
+    event increment()
+    event decrement()
+    slot label
+  }
+
+  provides component Picker {
+    doc: "iOS SwiftUI selection picker supporting menu, segmented, inline, navigationLink, wheel, and palette styles."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property selection: String
+    property label: String = ""
+    property style: String = "automatic"
+    event change(selection: String)
+    slot default
+    slot label
+  }
+
+  provides component DatePicker {
+    doc: "iOS native SwiftUI date and time picker supporting compact, graphical, and wheel styles."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property value: String
+    property label: String = ""
+    property displayedComponents: String = "dateAndTime"
+    property style: String = "automatic"
+    property minDate: String = ""
+    property maxDate: String = ""
+    event change(value: String)
+    slot label
+  }
+
+  provides component ColorPicker {
+    doc: "iOS native system color picker control opening the iOS color sheet."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property value: String
+    property label: String = ""
+    property supportsOpacity: Bool = true
+    event change(color: String)
+    slot label
+  }
+
+  provides component Gauge {
+    doc: "SwiftUI bounded value gauge supporting linear and circular capacity styles."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property value: Float
+    property min: Float = 0.0
+    property max: Float = 1.0
+    property label: String = ""
+    property style: String = "automatic"
+    slot label
+    slot currentValueLabel
+    slot minimumValueLabel
+    slot maximumValueLabel
+  }
+
+  provides component ProgressView {
+    doc: "SwiftUI progress indicator supporting determinate linear bars and indeterminate activity spinners."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property value: Float = 0.0
+    property total: Float = 1.0
+    property indeterminate: Bool = false
+    property label: String = ""
+    property style: String = "automatic"
+    slot label
+    slot currentValueLabel
+  }
+
+  provides component Menu {
+    doc: "iOS native pull-down menu control with optional primary action and nested submenus."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property label: String = ""
+    property systemImage: String = ""
+    property order: String = "automatic"
+    event primaryAction()
+    event select(id: String)
+    slot default
+    slot label
+  }
+
+  provides component ContextMenu {
+    doc: "iOS long-press contextual menu supporting an optional rich preview view."
+    styles: [view_frame, visual_surface, ios_interaction]
+    property enabled: Bool = true
+    event select(id: String)
+    slot default
+    slot menu
+    slot preview
+  }
+
+  // ---- Navigation & Presentation ----
+
+  provides component NavigationStack {
+    doc: "iOS SwiftUI navigation stack with native large title bar, toolbar placements, and interactive swipe-back gesture."
+    styles: [view_frame, visual_surface, typography, ios_interaction]
+    property title: String = ""
+    property largeTitle: Bool = true
+    property displayMode: String = "automatic"
+    property barHidden: Bool = false
+    property path: List(String) = []
+    event navigate(path: List(String))
+    event pop(depth: Int)
+    slot default
+    slot toolbar
+    slot title
+  }
+
+  provides component NavigationSplitView {
+    doc: "iOS adaptive two- or three-column split navigation container that collapses to a stack on compact widths."
+    styles: [view_frame, visual_surface, ios_interaction]
+    property columnVisibility: String = "automatic"
+    property style: String = "automatic"
+    property sidebarWidth: Int = 320
+    event columnVisibilityChange(visibility: String)
+    slot sidebar
+    slot content
+    slot detail
+  }
+
+  provides component NavigationLink {
+    doc: "SwiftUI navigation push trigger inside NavigationStack or NavigationSplitView."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property value: String
+    property label: String = ""
+    event navigate(value: String)
+    slot default
+    slot destination
+  }
+
+  provides component TabView {
+    doc: "iOS native bottom tab bar container supporting iOS 18 sidebar-adaptable presentation on iPad."
+    styles: [view_frame, visual_surface, ios_interaction]
+    property selection: Int = 0
+    property style: String = "automatic"
+    property tabBarVisibility: String = "automatic"
+    event select(index: Int)
+    slot default
+  }
+
+  provides component Sheet {
+    doc: "iOS modal presentation sheet with presentation detents, drag indicator, and interactive dismiss control."
+    styles: [view_frame, visual_surface, ios_interaction, ios_sheet]
+    property presented: Bool
+    property detent: String = "large"
+    property detents: List(String) = ["large"]
+    property dragIndicator: String = "automatic"
+    property interactiveDismissDisabled: Bool = false
+    event dismiss()
+    event detentChange(detent: String)
+    slot default
+  }
+
+  provides component Popover {
+    doc: "iOS contextual popover anchored to a control, with configurable compact-width adaptation."
+    styles: [view_frame, visual_surface, ios_interaction, ios_sheet]
+    property presented: Bool
+    property arrowEdge: String = "top"
+    property compactAdaptation: String = "automatic"
+    event dismiss()
+    slot default
+    slot anchor
+  }
+
+  provides component Alert {
+    doc: "iOS native SwiftUI alert dialog with title, optional message, and action buttons."
+    styles: [view_frame, visual_surface, typography]
+    property presented: Bool
+    property title: String
+    property message: String = ""
+    event action(id: String)
+    event dismiss()
+    slot actions
+    slot message
+  }
+
+  provides component ConfirmationDialog {
+    doc: "iOS SwiftUI confirmation dialog presented as a bottom action list on iPhone or popover on iPad."
+    styles: [view_frame, visual_surface, typography]
+    property presented: Bool
+    property title: String
+    property message: String = ""
+    property titleVisibility: String = "automatic"
+    event action(id: String)
+    event dismiss()
+    slot actions
+    slot message
+  }
+
+  // ---- iOS-Specific Views ----
+
+  provides component FullScreenCover {
+    doc: "iOS full-screen modal presentation covering the entire viewport."
+    styles: [view_frame, visual_surface, ios_interaction]
+    property presented: Bool
+    property animated: Bool = true
+    event dismiss()
+    slot default
+  }
+
+  provides component PhotosPicker {
+    doc: "iOS native PhotosUI system photo and video library picker."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property label: String = "Choose Photos"
+    property maxSelectionCount: Int = 1
+    property matching: String = "images"
+    property selectionBehavior: String = "default"
+    event select(items: List(String))
+    event cancel()
+    slot default
+  }
+
+  provides component EditButton {
+    doc: "iOS native Edit/Done button toggling SwiftUI edit mode for list reordering, deletion, and multi-selection."
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
+    property editing: Bool = false
+    event toggle(editing: Bool)
+    slot none
+  }
+}
+
+module std {
+  component Box {
+    fun render {
+      <ios::VStack alignment="leading" spacing={0.0}>
+        <slot />
+      </ios::VStack>
+    }
+  }
+
+  component Column {
+    property alignment: String = "leading"
+    property spacing: Float = 8.0
+    fun render {
+      <ios::VStack alignment={alignment} spacing={spacing}>
+        <slot />
+      </ios::VStack>
+    }
+  }
+
+  component Row {
+    property alignment: String = "center"
+    property spacing: Float = 8.0
+    fun render {
+      <ios::HStack alignment={alignment} spacing={spacing}>
+        <slot />
+      </ios::HStack>
+    }
+  }
+
+  component Text {
+    property text: String = ""
+    fun render {
+      <ios::Text content={text}>
+        <slot />
+      </ios::Text>
+    }
+  }
+
+  component Heading {
+    property level: Int = 2
+    property text: String = ""
+    style heading {
+      font-weight: bold;
+      text-style: title2;
+    }
+    fun render {
+      <ios::Text::heading content={text} yuai:role="heading">
+        <slot />
+      </ios::Text>
+    }
+  }
+
+  component Button {
+    property label: String = ""
+    property disabled: Bool = false
+    event click()
+    fun render {
+      <ios::Button title={label} disabled={disabled} onAction={emit click()}>
+        <slot />
+      </ios::Button>
+    }
+  }
+
+  component Image {
+    property src: String
+    property alt: String = ""
+    fun render {
+      <ios::Image src={src} alt={alt} />
+    }
+  }
+
+  component ScrollView {
+    property axes: String = "vertical"
+    property showsIndicators: Bool = true
+    fun render {
+      <ios::ScrollView axes={axes} showsIndicators={showsIndicators}>
+        <slot />
+      </ios::ScrollView>
+    }
+  }
+
+  component Dialog {
+    property open: Bool = false
+    property title: String = ""
+    event close()
+    fun render {
+      <ios::Sheet presented={open} onDismiss={emit close()} yuai:role="dialog" yuai:label={title}>
+        <slot />
+      </ios::Sheet>
+    }
+  }
+}
