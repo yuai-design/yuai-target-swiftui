@@ -136,14 +136,37 @@ private struct YuaiNodeView: View {
     }
 
     private func mapColor(_ raw: String?) -> Color? {
-        switch raw?.lowercased() {
+        guard let raw = raw?.trimmingCharacters(in: .whitespacesAndNewlines) else { return nil }
+        if raw.hasPrefix("#") {
+            let hex = String(raw.dropFirst())
+            if hex.count == 6, let val = UInt64(hex, radix: 16) {
+                let r = Double((val >> 16) & 0xFF) / 255.0
+                let g = Double((val >> 8) & 0xFF) / 255.0
+                let b = Double(val & 0xFF) / 255.0
+                return Color(red: r, green: g, blue: b)
+            }
+            if hex.count == 3, let val = UInt64(hex, radix: 16) {
+                let r = Double(((val >> 8) & 0xF) * 17) / 255.0
+                let g = Double(((val >> 4) & 0xF) * 17) / 255.0
+                let b = Double((val & 0xF) * 17) / 255.0
+                return Color(red: r, green: g, blue: b)
+            }
+        }
+        switch raw.lowercased() {
+        case "white": return .white
+        case "black": return .black
         case "red": return .red
         case "green": return .green
         case "yellow": return .yellow
         case "blue": return .blue
         case "cyan": return .cyan
+        case "orange": return .orange
+        case "pink": return .pink
         case "magenta", "purple": return .purple
-        case "gray", "grey", "dim": return .secondary
+        case "gray", "grey", "dim", "secondary": return .secondary
+        case "primary": return .primary
+        case "accent": return .accentColor
+        case "transparent", "clear": return .clear
         default: return nil
         }
     }
@@ -175,19 +198,37 @@ private struct YuaiInputView: View {
 private struct YuaiContainerStyle: ViewModifier {
     let style: [String: String]
 
+    private func parsePt(_ raw: String?) -> CGFloat? {
+        guard let s = raw?.trimmingCharacters(in: .whitespacesAndNewlines) else { return nil }
+        if s.hasSuffix("rem"), let v = Double(s.dropLast(3)) { return CGFloat(v * 16.0) }
+        if s.hasSuffix("px"), let v = Double(s.dropLast(2)) { return CGFloat(v) }
+        if s.hasSuffix("pt"), let v = Double(s.dropLast(2)) { return CGFloat(v) }
+        return Double(s).map { CGFloat($0) }
+    }
+
     func body(content: Content) -> some View {
-        let hasPadding = style["padding"] != nil
-        let hasBorder = style["border"] != nil
+        let padAll = parsePt(style["padding"])
+        let padTop = parsePt(style["padding-top"] ?? style["padding-vertical"]) ?? padAll ?? 0
+        let padBottom = parsePt(style["padding-bottom"] ?? style["padding-vertical"]) ?? padAll ?? 0
+        let padLeading = parsePt(style["padding-left"] ?? style["padding-horizontal"]) ?? padAll ?? 0
+        let padTrailing = parsePt(style["padding-right"] ?? style["padding-horizontal"]) ?? padAll ?? 0
+        let radius = parsePt(style["corner-radius"] ?? style["border-radius"]) ?? 0
+        let rawBorder = style["border"]?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let hasBorder = rawBorder != nil && rawBorder != "none" && rawBorder != "0"
+        let opacity = style["opacity"].flatMap(Double.init).map { min(max($0, 0), 1) } ?? 1.0
+
         content
-            .padding(hasPadding ? 16 : 0)
-            .background(
+            .padding(EdgeInsets(top: padTop, leading: padLeading, bottom: padBottom, trailing: padTrailing))
+            .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .overlay(
                 Group {
                     if hasBorder {
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        RoundedRectangle(cornerRadius: radius, style: .continuous)
                             .stroke(Color.secondary.opacity(0.35), lineWidth: 1)
                     }
                 }
             )
+            .opacity(opacity)
     }
 }
 
@@ -198,9 +239,32 @@ private struct YuaiAccessibilityModifier: ViewModifier {
         let label = attrs["a11y-label"]
         let hint = attrs["a11y-hint"]
         let role = attrs["a11y-role"]
+        let traits: AccessibilityTraits = role == "header" ? .isHeader : (role == "button" ? .isButton : [])
         content
-            .accessibilityLabel(label ?? "")
-            .accessibilityHint(hint ?? "")
-            .accessibilityAddTraits(role == "header" ? .isHeader : (role == "button" ? .isButton : []))
+            .modifier(OptionalA11yLabel(label: label))
+            .modifier(OptionalA11yHint(hint: hint))
+            .accessibilityAddTraits(traits)
+    }
+}
+
+private struct OptionalA11yLabel: ViewModifier {
+    let label: String?
+    func body(content: Content) -> some View {
+        if let label, !label.isEmpty {
+            content.accessibilityLabel(label)
+        } else {
+            content
+        }
+    }
+}
+
+private struct OptionalA11yHint: ViewModifier {
+    let hint: String?
+    func body(content: Content) -> some View {
+        if let hint, !hint.isEmpty {
+            content.accessibilityHint(hint)
+        } else {
+            content
+        }
     }
 }
