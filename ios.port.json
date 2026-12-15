@@ -1,0 +1,22 @@
+{
+  "name": "ios",
+  "form": "mobile",
+  "capabilities": ["touch", "safe_area", "rich_layout"],
+  "primitives": [
+    "Box", "Column", "Row", "Spacer", "Heading", "Text", "Span", "Code",
+    "Link", "Button", "Input", "Select", "Option", "Checkbox", "Toggle",
+    "Form", "List", "Item", "Layer", "Host", "ScrollView", "VirtualList"
+  ],
+  "widgets": [],
+  "styles": [
+    "padding", "gap", "border", "color", "background",
+    "font-family", "font-weight", "font-size", "line-height",
+    "text-align", "text-decoration", "white-space", "text-overflow",
+    "display", "flex-direction", "flex-grow", "flex-shrink", "flex-basis",
+    "align-items", "justify-content", "overflow", "width", "height",
+    "min-width", "min-height", "max-width", "max-height",
+    "corner-radius", "opacity", "material", "safe-area", "haptic", "tint"
+  ],
+  "events": ["click", "input", "change", "submit"],
+  "normalizes": {}
+}
