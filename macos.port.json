@@ -7,7 +7,38 @@
     "Link", "Button", "Input", "Select", "Option", "Checkbox", "Toggle",
     "Form", "List", "Item", "Layer", "Host", "ScrollView", "VirtualList"
   ],
-  "widgets": [],
+  "widgets": ["NavigationSplitView", "Sheet", "Toolbar"],
+  "components": [
+    {
+      "name": "NavigationSplitView",
+      "doc": "macOS SwiftUI sidebar/detail split view with native vibrancy.",
+      "properties": [
+        { "name": "sidebarWidth", "ty": "Int", "default": 240 }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["sidebar", "detail"] }
+    },
+    {
+      "name": "Toolbar",
+      "doc": "macOS native unified window toolbar.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["leading", "principal", "trailing"] }
+    },
+    {
+      "name": "Sheet",
+      "doc": "macOS modal window sheet.",
+      "properties": [
+        { "name": "presented", "ty": "Bool", "required": true }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    }
+  ],
   "styles": [
     "padding", "padding-top", "padding-right", "padding-bottom", "padding-left",
     "padding-horizontal", "padding-vertical",

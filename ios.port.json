@@ -7,7 +7,42 @@
     "Link", "Button", "Input", "Select", "Option", "Checkbox", "Toggle",
     "Form", "List", "Item", "Layer", "Host", "ScrollView", "VirtualList"
   ],
-  "widgets": [],
+  "widgets": ["NavigationStack", "Sheet", "TabView"],
+  "components": [
+    {
+      "name": "NavigationStack",
+      "doc": "iOS SwiftUI navigation stack with native large title bar and back gesture.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "largeTitle", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["toolbar"] }
+    },
+    {
+      "name": "Sheet",
+      "doc": "iOS modal presentation sheet with detent support.",
+      "properties": [
+        { "name": "presented", "ty": "Bool", "required": true },
+        { "name": "detent", "ty": "String", "default": "large" }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "TabView",
+      "doc": "iOS native bottom tab bar container.",
+      "properties": [
+        { "name": "selection", "ty": "Int", "default": 0 }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    }
+  ],
   "styles": [
     "padding", "padding-top", "padding-right", "padding-bottom", "padding-left",
     "padding-horizontal", "padding-vertical",
