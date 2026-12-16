@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout yuai-target-swiftui
+        uses: actions/checkout@v4
+        with:
+          path: yuai-target-swiftui
+
+      - name: Checkout yuai
+        uses: actions/checkout@v4
+        with:
+          repository: yuai-design/yuai
+          path: yuai
+
+      - name: Checkout yuai-source-swift
+        uses: actions/checkout@v4
+        with:
+          repository: yuai-design/yuai-source-swift
+          path: yuai-source-swift
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build libyuai.dylib
+        run: |
+          cargo build --manifest-path yuai/Cargo.toml --lib
+          test -f yuai/target/debug/libyuai.dylib
+
+      - name: Typecheck SwiftUI target sources
+        run: |
+          xcrun --sdk macosx swiftc -typecheck \
+            -import-objc-header yuai/include/yuai.h \
+            yuai-source-swift/Sources/YuaiSource/YuaiRuntime.swift \
+            yuai-target-swiftui/Sources/YuaiTargetSwiftUI/YuaiView.swift \
+            yuai-target-swiftui/Sources/YuaiTargetSwiftUI/YuaiBridgeClient.swift
+
+      - name: Run SwiftUI bridge & manifest smoke tests
+        working-directory: yuai-target-swiftui
+        run: |
+          xcrun --sdk macosx swiftc \
+            -parse-as-library \
+            Sources/YuaiTargetSwiftUI/YuaiBridgeClient.swift \
+            Tests/BridgeClientTests.swift \
+            -o /tmp/yuai_swiftui_tests
+          /tmp/yuai_swiftui_tests
