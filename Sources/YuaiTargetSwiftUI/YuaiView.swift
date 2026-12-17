@@ -55,15 +55,17 @@ private struct YuaiNodeView: View {
         case "ios::NavigationStack", "macos::NavigationStack":
             NavigationStack {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: parseSpacing(style["gap"]) ?? 12) {
+                    VStack(alignment: .leading, spacing: parseSpacing(style["gap"]) ?? 14) {
                         ForEach(children) { child in
                             YuaiNodeView(host: host, node: child)
                         }
                     }
-                    .padding()
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
                 }
                 .navigationTitle(attrs["title"] ?? "")
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
         case "ios::Section", "macos::Section":
             VStack(alignment: .leading, spacing: 8) {
@@ -246,17 +248,45 @@ private struct YuaiNodeView: View {
 
         case "Row":
             let isClickable = events.contains("click")
-            HStack(alignment: .center, spacing: parseSpacing(style["gap"]) ?? 8) {
+            let isScrollableBar = attrs["data-ui"] == "projects" || attrs["data-ui"] == "status-tabs"
+            let isIssueRow = attrs["data-ui"] == "issue-row"
+            let isSelected = attrs["data-selected"] == "true"
+            let rowContent = HStack(alignment: isIssueRow ? .top : .center, spacing: parseSpacing(style["gap"]) ?? 8) {
                 ForEach(children) { child in
                     YuaiNodeView(host: host, node: child)
                 }
             }
-            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
-            .contentShape(Rectangle())
-            .onTapGesture {
-                if isClickable {
-                    host.sendUserEvent(nodeId: node.id, event: "click")
+            if isScrollableBar {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    rowContent
                 }
+            } else if isIssueRow {
+                rowContent
+                    .padding(12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .fill(isSelected ? Color.accentColor.opacity(0.12) : Color.secondary.opacity(0.08))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .stroke(isSelected ? Color.accentColor : Color.secondary.opacity(0.2), lineWidth: isSelected ? 1.5 : 1)
+                    )
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        if isClickable {
+                            host.sendUserEvent(nodeId: node.id, event: "click")
+                        }
+                    }
+            } else {
+                rowContent
+                    .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        if isClickable {
+                            host.sendUserEvent(nodeId: node.id, event: "click")
+                        }
+                    }
             }
 
         case "Text", "p", "Span", "span", "Code", "code":
@@ -266,8 +296,9 @@ private struct YuaiNodeView: View {
             Text(inlineText(children))
                 .strikethrough(isStrike)
                 .font(fontSize.map { .system(size: $0, design: isMono ? .monospaced : .default) } ?? (isMono ? .caption.monospaced() : .body))
-                .foregroundStyle(mapColor(style["color"]) ?? .primary)
+                .foregroundStyle(mapColor(style["color"]) ?? (isMono ? .secondary : .primary))
                 .fontWeight(style["font-weight"] == "bold" || style["font-weight"] == "600" || style["font-weight"] == "700" ? .semibold : .regular)
+                .fixedSize(horizontal: false, vertical: true)
 
         default:
             let isClickable = events.contains("click")
