@@ -10,6 +10,8 @@ port macos {
   global property id: String = null
   global property disabled: Bool = false
   global property hidden: Bool = false
+  global property helpTooltip: String = null
+  global property textSelection: Bool = false
 
   global event click()
   global event tap()
@@ -39,7 +41,6 @@ port macos {
   style_type ListStyle = automatic | plain | inset | grouped | sidebar
   style_type TruncationMode = head | middle | tail
   style_type ScrollIndicators = automatic | visible | hidden
-  style_type SubmitLabel = done | go | send | join | route | search | return | next | continue
   style_type DynamicType = x-small | small | medium | large | x-large | xx-large | xxx-large | accessibility1 | accessibility2 | accessibility3 | accessibility4 | accessibility5
   style_type SafeAreaEdges = all | top | bottom | leading | trailing | horizontal | vertical | none
 
@@ -167,14 +168,12 @@ port macos {
     truncation-mode: TruncationMode;
     baseline-offset: Points;
     minimum-scale-factor: number(0..1);
-    text-selection: enabled | disabled;
     dynamic-type: DynamicType;
   }
 
   style_group control_style {
     control-size: ControlSize;
     button-style: ButtonStyle;
-    submit-label: SubmitLabel;
   }
 
   style_group scroll_container {
@@ -182,12 +181,11 @@ port macos {
     list-style: ListStyle;
   }
 
-  // macOS-only style group
+  // macOS-only visual style group
   style_group macos_desktop {
     window-material: WindowMaterial;
     cursor: CursorStyle;
     focus-ring: FocusRing;
-    help-tooltip: string;
   }
 
   // ---- Layout & Stacks ----
@@ -490,6 +488,7 @@ port macos {
     property prompt: String = ""
     property axis: String = "horizontal"
     property style: String = "automatic"
+    property submitLabel: String = "return"
     event input(value: String)
     event change(text: String)
     event submit(text: String)
@@ -502,6 +501,7 @@ port macos {
     property value: String = ""
     property placeholder: String = ""
     property textContentType: String = "password"
+    property submitLabel: String = "return"
     event input(value: String)
     event change(value: String)
     event submit(value: String)

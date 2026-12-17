@@ -10,6 +10,9 @@ port ios {
   global property id: String = null
   global property disabled: Bool = false
   global property hidden: Bool = false
+  global property haptic: String = "none"
+  global property statusBarHidden: Bool = false
+  global property textSelection: Bool = false
 
   global event click()
   global event tap()
@@ -37,16 +40,11 @@ port ios {
   style_type ListStyle = automatic | plain | inset | grouped | inset-grouped | sidebar
   style_type TruncationMode = head | middle | tail
   style_type ScrollIndicators = automatic | visible | hidden
-  style_type SubmitLabel = done | go | send | join | route | search | return | next | continue
   style_type DynamicType = x-small | small | medium | large | x-large | xx-large | xxx-large | accessibility1 | accessibility2 | accessibility3 | accessibility4 | accessibility5
   style_type SafeAreaEdges = all | top | bottom | leading | trailing | horizontal | vertical | none
 
   // iOS-only style value types
-  style_type HapticFeedback = impact-light | impact-medium | impact-heavy | impact-soft | impact-rigid | selection | success | warning | error | none
-  style_type KeyboardType = default | ascii | numbers-and-punctuation | url | number-pad | phone-pad | name-phone-pad | email | decimal-pad | twitter | web-search
-  style_type Autocapitalization = none | words | sentences | characters
   style_type HoverEffect = automatic | highlight | lift
-  style_type PresentationDetent = medium | large | fraction | height
 
   // SwiftUI style groups
   style_group view_frame {
@@ -167,14 +165,12 @@ port ios {
     truncation-mode: TruncationMode;
     baseline-offset: Points;
     minimum-scale-factor: number(0..1);
-    text-selection: enabled | disabled;
     dynamic-type: DynamicType;
   }
 
   style_group control_style {
     control-size: ControlSize;
     button-style: ButtonStyle;
-    submit-label: SubmitLabel;
   }
 
   style_group scroll_container {
@@ -182,20 +178,9 @@ port ios {
     list-style: ListStyle;
   }
 
-  // iOS-only style groups
+  // iOS-only visual style group
   style_group ios_interaction {
-    haptic: HapticFeedback;
     hover-effect: HoverEffect;
-    status-bar-hidden: true | false;
-  }
-
-  style_group ios_text_input {
-    keyboard-type: KeyboardType;
-    autocapitalization: Autocapitalization;
-  }
-
-  style_group ios_sheet {
-    presentation-detents: PresentationDetent;
   }
 
   // ---- Layout & Stacks ----
@@ -493,11 +478,14 @@ port ios {
 
   provides component TextField {
     doc: "SwiftUI single-line editable text input control."
-    styles: [view_frame, visual_surface, typography, control_style, ios_interaction, ios_text_input]
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
     property text: String = ""
     property prompt: String = ""
     property axis: String = "horizontal"
     property style: String = "automatic"
+    property keyboardType: String = "default"
+    property autocapitalization: String = "sentences"
+    property submitLabel: String = "return"
     event input(value: String)
     event change(text: String)
     event submit(text: String)
@@ -506,10 +494,13 @@ port ios {
 
   provides component SecureField {
     doc: "SwiftUI masked text field for passwords and sensitive credentials."
-    styles: [view_frame, visual_surface, typography, control_style, ios_interaction, ios_text_input]
+    styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
     property value: String = ""
     property placeholder: String = ""
     property textContentType: String = "password"
+    property keyboardType: String = "default"
+    property autocapitalization: String = "none"
+    property submitLabel: String = "return"
     event input(value: String)
     event change(value: String)
     event submit(value: String)
@@ -518,10 +509,12 @@ port ios {
 
   provides component TextEditor {
     doc: "SwiftUI scrollable multi-line editable text view."
-    styles: [view_frame, visual_surface, typography, scroll_container, ios_interaction, ios_text_input]
+    styles: [view_frame, visual_surface, typography, scroll_container, ios_interaction]
     property text: String = ""
     property placeholder: String = ""
     property autocorrection: Bool = true
+    property keyboardType: String = "default"
+    property autocapitalization: String = "sentences"
     property scrollContentBackground: String = "automatic"
     event input(value: String)
     event change(text: String)
@@ -702,7 +695,7 @@ port ios {
 
   provides component Sheet {
     doc: "iOS modal presentation sheet with presentation detents, drag indicator, and interactive dismiss control."
-    styles: [view_frame, visual_surface, ios_interaction, ios_sheet]
+    styles: [view_frame, visual_surface, ios_interaction]
     property presented: Bool
     property detent: String = "large"
     property detents: List(String) = ["large"]
@@ -715,7 +708,7 @@ port ios {
 
   provides component Popover {
     doc: "iOS contextual popover anchored to a control, with configurable compact-width adaptation."
-    styles: [view_frame, visual_surface, ios_interaction, ios_sheet]
+    styles: [view_frame, visual_surface, ios_interaction]
     property presented: Bool
     property arrowEdge: String = "top"
     property compactAdaptation: String = "automatic"

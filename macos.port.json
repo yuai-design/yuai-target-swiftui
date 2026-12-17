@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 13,
   "entry": "std::Box",
   "targets": [],
   "requires": {
@@ -83,6 +83,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -259,7 +283,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -369,10 +392,6 @@
           "clip",
           "ellipsis"
         ],
-        "text-selection": [
-          "enabled",
-          "disabled"
-        ],
         "text-style": "TextStyle",
         "text-transform": [
           "none",
@@ -456,6 +475,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -632,7 +675,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -742,10 +784,6 @@
           "clip",
           "ellipsis"
         ],
-        "text-selection": [
-          "enabled",
-          "disabled"
-        ],
         "text-style": "TextStyle",
         "text-transform": [
           "none",
@@ -816,6 +854,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -992,7 +1054,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -1102,10 +1163,6 @@
           "clip",
           "ellipsis"
         ],
-        "text-selection": [
-          "enabled",
-          "disabled"
-        ],
         "text-style": "TextStyle",
         "text-transform": [
           "none",
@@ -1202,6 +1259,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -1378,7 +1459,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -1488,10 +1568,6 @@
           "clip",
           "ellipsis"
         ],
-        "text-selection": [
-          "enabled",
-          "disabled"
-        ],
         "text-style": "TextStyle",
         "text-transform": [
           "none",
@@ -1588,6 +1664,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -1764,7 +1864,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -1873,10 +1972,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -2013,6 +2108,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -2173,7 +2292,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -2391,6 +2509,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -2541,7 +2683,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -2720,6 +2861,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -2870,7 +3035,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -3013,6 +3177,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -3321,6 +3509,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -3469,6 +3681,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -3734,6 +3970,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -3885,7 +4145,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -4043,6 +4302,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -4234,7 +4517,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -4346,10 +4628,6 @@
           "clip",
           "ellipsis"
         ],
-        "text-selection": [
-          "enabled",
-          "disabled"
-        ],
         "text-style": "TextStyle",
         "text-transform": [
           "none",
@@ -4420,6 +4698,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -4601,7 +4903,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -4713,10 +5014,6 @@
           "clip",
           "ellipsis"
         ],
-        "text-selection": [
-          "enabled",
-          "disabled"
-        ],
         "text-style": "TextStyle",
         "text-transform": [
           "none",
@@ -4826,6 +5123,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -5121,10 +5442,6 @@
           "clip",
           "ellipsis"
         ],
-        "text-selection": [
-          "enabled",
-          "disabled"
-        ],
         "text-style": "TextStyle",
         "text-transform": [
           "none",
@@ -5181,6 +5498,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -5328,7 +5669,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -5411,10 +5751,6 @@
           "clip",
           "ellipsis"
         ],
-        "text-selection": [
-          "enabled",
-          "disabled"
-        ],
         "text-style": "TextStyle",
         "text-transform": [
           "none",
@@ -5485,6 +5821,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -5663,7 +6023,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -5773,10 +6132,6 @@
           "clip",
           "ellipsis"
         ],
-        "text-selection": [
-          "enabled",
-          "disabled"
-        ],
         "text-style": "TextStyle",
         "text-transform": [
           "none",
@@ -5860,6 +6215,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -6009,7 +6388,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -6091,10 +6469,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -6179,6 +6553,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -6341,7 +6739,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -6414,7 +6811,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -6424,10 +6820,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -6517,6 +6909,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -6689,7 +7105,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -6771,10 +7186,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -6877,6 +7288,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -7028,7 +7463,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -7110,10 +7544,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -7211,6 +7641,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -7352,7 +7806,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "layout-priority": {
@@ -7481,6 +7934,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -7628,7 +8105,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -7710,10 +8186,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -7803,6 +8275,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -7953,7 +8449,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -8035,10 +8530,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -8198,6 +8689,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -8319,7 +8834,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "layout-priority": {
@@ -8481,6 +8995,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -8619,7 +9157,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "layout-priority": {
@@ -8776,6 +9313,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -8914,7 +9475,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "layout-priority": {
@@ -9056,6 +9616,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -9210,7 +9794,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -9283,7 +9866,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -9293,10 +9875,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -9373,6 +9951,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -9523,7 +10125,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -9596,7 +10197,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -9606,10 +10206,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -9725,6 +10321,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -9877,7 +10497,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -9950,7 +10569,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -9960,10 +10578,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -10049,6 +10663,19 @@
           }
         },
         {
+          "name": "submitLabel",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "return"
+                }
+              }
+            ]
+          }
+        },
+        {
           "name": "id",
           "ty": "String",
           "default": {
@@ -10074,6 +10701,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -10256,7 +10907,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -10329,7 +10979,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -10339,10 +10988,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -10415,6 +11060,19 @@
           }
         },
         {
+          "name": "submitLabel",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "return"
+                }
+              }
+            ]
+          }
+        },
+        {
           "name": "id",
           "ty": "String",
           "default": {
@@ -10440,6 +11098,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -10622,7 +11304,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -10695,7 +11376,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -10705,10 +11385,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -10819,6 +11495,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -10987,7 +11687,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -11071,10 +11770,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -11185,6 +11880,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -11347,7 +12066,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -11420,7 +12138,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -11430,10 +12147,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -11549,6 +12262,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -11707,7 +12444,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "layout-priority": {
@@ -11767,7 +12503,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "tint": "color",
         "transform": "any",
         "transition": "any",
@@ -11868,6 +12603,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -12038,7 +12797,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -12111,7 +12869,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -12121,10 +12878,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -12214,6 +12967,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -12376,7 +13153,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -12449,7 +13225,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -12459,10 +13234,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -12591,6 +13362,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -12753,7 +13548,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -12826,7 +13620,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -12836,10 +13629,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -12929,6 +13718,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -13091,7 +13904,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -13164,7 +13976,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -13174,10 +13985,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -13293,6 +14100,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -13448,7 +14279,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -13521,7 +14351,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -13531,10 +14360,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -13658,6 +14483,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -13811,7 +14660,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -13884,7 +14732,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -13894,10 +14741,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -13995,6 +14838,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -14161,7 +15028,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -14234,7 +15100,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -14244,10 +15109,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -14319,6 +15180,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -14462,7 +15347,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "layout-priority": {
@@ -14615,6 +15499,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -14785,7 +15693,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -14867,10 +15774,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -14994,6 +15897,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -15139,7 +16066,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "layout-priority": {
@@ -15260,6 +16186,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -15422,7 +16372,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -15495,7 +16444,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -15505,10 +16453,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -15593,6 +16537,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -15734,7 +16702,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "layout-priority": {
@@ -15878,6 +16845,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -16003,7 +16994,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "layout-priority": {
@@ -16124,6 +17114,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -16261,7 +17275,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "layout-priority": {
@@ -16387,6 +17400,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -16630,10 +17667,6 @@
           "clip",
           "ellipsis"
         ],
-        "text-selection": [
-          "enabled",
-          "disabled"
-        ],
         "text-style": "TextStyle",
         "text-transform": [
           "none",
@@ -16726,6 +17759,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -16969,10 +18026,6 @@
           "clip",
           "ellipsis"
         ],
-        "text-selection": [
-          "enabled",
-          "disabled"
-        ],
         "text-style": "TextStyle",
         "text-transform": [
           "none",
@@ -17042,6 +18095,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -17202,7 +18279,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -17345,6 +18421,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -17505,7 +18605,6 @@
         },
         "grid-template-columns": "any",
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "justify-content": [
@@ -17718,6 +18817,30 @@
               }
             ]
           }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
         }
       ],
       "events": [
@@ -17893,7 +19016,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -17978,10 +19100,6 @@
           "clip",
           "ellipsis"
         ],
-        "text-selection": [
-          "enabled",
-          "disabled"
-        ],
         "text-style": "TextStyle",
         "text-transform": [
           "none",
@@ -18052,6 +19170,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -18202,7 +19344,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -18275,7 +19416,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -18285,10 +19425,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -18391,6 +19527,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -18550,7 +19710,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -18632,10 +19791,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -18738,6 +19893,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -18875,7 +20054,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "layout-priority": {
@@ -18991,6 +20169,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -19151,7 +20353,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -19224,7 +20425,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -19234,10 +20434,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -19296,6 +20492,30 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -19450,7 +20670,6 @@
           "min": 0.0
         },
         "height": "Points",
-        "help-tooltip": "string",
         "hue-rotate": "any",
         "ignores-safe-area": "SafeAreaEdges",
         "kerning": "Points",
@@ -19523,7 +20742,6 @@
           "min": 0.0
         },
         "shadow": "any",
-        "submit-label": "SubmitLabel",
         "text-align": "TextAlign",
         "text-decoration": [
           "none",
@@ -19533,10 +20751,6 @@
         "text-overflow": [
           "clip",
           "ellipsis"
-        ],
-        "text-selection": [
-          "enabled",
-          "disabled"
         ],
         "text-style": "TextStyle",
         "text-transform": [
@@ -19602,6 +20816,20 @@
         },
         {
           "name": "hidden",
+          "ty": "Bool",
+          "required": false,
+          "default": false,
+          "doc": null
+        },
+        {
+          "name": "helpTooltip",
+          "ty": "String",
+          "required": false,
+          "default": null,
+          "doc": null
+        },
+        {
+          "name": "textSelection",
           "ty": "Bool",
           "required": false,
           "default": false,
@@ -19839,17 +21067,6 @@
           "visible",
           "hidden"
         ],
-        "SubmitLabel": [
-          "done",
-          "go",
-          "send",
-          "join",
-          "route",
-          "search",
-          "return",
-          "next",
-          "continue"
-        ],
         "TextAlign": [
           "leading",
           "center",
@@ -19894,13 +21111,11 @@
       "style_groups": {
         "control_style": {
           "button-style": "ButtonStyle",
-          "control-size": "ControlSize",
-          "submit-label": "SubmitLabel"
+          "control-size": "ControlSize"
         },
         "macos_desktop": {
           "cursor": "CursorStyle",
           "focus-ring": "FocusRing",
-          "help-tooltip": "string",
           "window-material": "WindowMaterial"
         },
         "scroll_container": {
@@ -20002,10 +21217,6 @@
           "text-overflow": [
             "clip",
             "ellipsis"
-          ],
-          "text-selection": [
-            "enabled",
-            "disabled"
           ],
           "text-style": "TextStyle",
           "text-transform": [
@@ -21540,6 +22751,13 @@
               "required": false,
               "default": "automatic",
               "doc": null
+            },
+            {
+              "name": "submitLabel",
+              "ty": "String",
+              "required": false,
+              "default": "return",
+              "doc": null
             }
           ],
           "events": [
@@ -21616,6 +22834,13 @@
               "ty": "String",
               "required": false,
               "default": "password",
+              "doc": null
+            },
+            {
+              "name": "submitLabel",
+              "ty": "String",
+              "required": false,
+              "default": "return",
               "doc": null
             }
           ],
