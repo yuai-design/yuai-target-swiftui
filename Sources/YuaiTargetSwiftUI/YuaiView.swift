@@ -52,7 +52,7 @@ private struct YuaiNodeView: View {
         let events = node.events ?? []
 
         switch tag {
-        case "ios::NavigationStack", "macos::NavigationStack":
+        case "NavigationStack", "ios::NavigationStack", "macos::NavigationStack":
             NavigationStack {
                 ScrollView {
                     VStack(alignment: .leading, spacing: parseSpacing(style["gap"]) ?? 14) {
@@ -67,7 +67,7 @@ private struct YuaiNodeView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-        case "ios::Section", "macos::Section":
+        case "Section", "ios::Section", "macos::Section":
             VStack(alignment: .leading, spacing: 8) {
                 if let header = attrs["title"], !header.isEmpty {
                     Text(header.uppercased())
@@ -88,7 +88,7 @@ private struct YuaiNodeView: View {
                 )
             }
 
-        case "ios::Badge", "macos::Badge":
+        case "Badge", "ios::Badge", "macos::Badge":
             Text(inlineText(children))
                 .font(.caption2.weight(.semibold))
                 .padding(.horizontal, 8)
@@ -303,7 +303,7 @@ private struct YuaiNodeView: View {
         default:
             if children.count == 1,
                let only = children.first,
-               only.tag == "ios::NavigationStack" || only.tag == "macos::NavigationStack" {
+               only.tag == "NavigationStack" || only.tag == "ios::NavigationStack" || only.tag == "macos::NavigationStack" {
                 YuaiNodeView(host: host, node: only)
             } else {
                 let isClickable = events.contains("click")
