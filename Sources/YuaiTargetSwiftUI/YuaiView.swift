@@ -12,7 +12,8 @@ extension EnvironmentValues {
     }
 }
 
-/// Declarative SwiftUI output driver for Yuai — runs natively on both macOS and iOS.
+/// Strict 1-to-1 declarative SwiftUI output driver for Yuai.
+/// Applies ONLY attributes, events, and styles explicitly passed down from the Yuai VM.
 public struct YuaiRootView: View {
     @ObservedObject var host: YuaiHost
 
@@ -21,9 +22,13 @@ public struct YuaiRootView: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            ForEach(host.nodes) { node in
-                YuaiNodeView(host: host, node: node)
+        if host.nodes.count == 1, let root = host.nodes.first {
+            YuaiNodeView(host: host, node: root)
+        } else {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(host.nodes) { node in
+                    YuaiNodeView(host: host, node: node)
+                }
             }
         }
     }
@@ -54,55 +59,47 @@ private struct YuaiNodeView: View {
         switch tag {
         case "NavigationStack", "ios::NavigationStack", "macos::NavigationStack":
             NavigationStack {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: parseSpacing(style["gap"]) ?? 14) {
+                if children.count == 1, let only = children.first {
+                    YuaiNodeView(host: host, node: only)
+                        .modifier(OptionalNavigationTitle(title: attrs["title"]))
+                } else {
+                    VStack(alignment: .leading, spacing: parsePt(style["gap"]) ?? 0) {
                         ForEach(children) { child in
                             YuaiNodeView(host: host, node: child)
                         }
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
+                    .modifier(OptionalNavigationTitle(title: attrs["title"]))
                 }
-                .navigationTitle(attrs["title"] ?? "")
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
         case "Section", "ios::Section", "macos::Section":
-            VStack(alignment: .leading, spacing: 8) {
-                if let header = attrs["title"], !header.isEmpty {
-                    Text(header.uppercased())
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal, 4)
-                }
-                VStack(alignment: .leading, spacing: parseSpacing(style["gap"]) ?? 8) {
+            if let header = attrs["title"], !header.isEmpty {
+                Section(header: Text(header)) {
                     ForEach(children) { child in
                         YuaiNodeView(host: host, node: child)
                     }
                 }
-                .padding(12)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(Color.secondary.opacity(0.09))
-                )
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            } else {
+                Section {
+                    ForEach(children) { child in
+                        YuaiNodeView(host: host, node: child)
+                    }
+                }
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
             }
 
         case "Badge", "ios::Badge", "macos::Badge":
             Text(inlineText(children))
-                .font(.caption2.weight(.semibold))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .foregroundStyle(mapColor(style["color"]) ?? .accentColor)
-                .background(
-                    Capsule()
-                        .fill((mapColor(style["background"]) ?? Color.accentColor).opacity(0.16))
-                )
+                .modifier(YuaiTextStyle(style: style, isMono: false, colorResolver: mapColor))
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
         case "Heading", "h1", "h2", "h3":
             Text(inlineText(children))
-                .font(.title2.weight(.bold))
-                .foregroundStyle(mapColor(style["color"]) ?? .primary)
+                .modifier(YuaiTextStyle(style: style, isMono: false, colorResolver: mapColor))
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+                .accessibilityAddTraits(.isHeader)
 
         case "Input", "input":
             YuaiInputView(
@@ -112,6 +109,8 @@ private struct YuaiNodeView: View {
                     host.sendUserEvent(nodeId: node.id, event: "input", payload: newValue)
                 }
             )
+            .modifier(YuaiTextStyle(style: style, isMono: false, colorResolver: mapColor))
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
         case "Textarea", "textarea":
             YuaiTextareaView(
@@ -121,6 +120,8 @@ private struct YuaiNodeView: View {
                     host.sendUserEvent(nodeId: node.id, event: "input", payload: newValue)
                 }
             )
+            .modifier(YuaiTextStyle(style: style, isMono: false, colorResolver: mapColor))
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
         case "Select", "select":
             let options: [(String, String)] = children.compactMap { child in
@@ -137,24 +138,23 @@ private struct YuaiNodeView: View {
                     host.sendUserEvent(nodeId: node.id, event: "change", payload: newValue)
                 }
             )
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
         case "Checkbox", "Toggle":
             let isChecked = attrs["checked"] == "true" || attrs["checked"] == ""
             let isDisabled = attrs["disabled"] == "true" || attrs["disabled"] == ""
             YuaiToggleView(
-                label: attrs["yuai:label"] ?? attrs["a11y-label"] ?? "",
+                label: attrs["label"] ?? "",
                 checked: isChecked,
                 onChange: { next in
                     host.sendUserEvent(nodeId: node.id, event: "change", payload: next)
                 }
             )
             .disabled(isDisabled)
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
-        case "Button", "button":
+        case "Button", "button", "ios::Button":
             let isDisabled = attrs["disabled"] == "true" || attrs["disabled"] == ""
-            let isSelected = attrs["data-selected"] == "true"
-            let isPrimary = attrs["data-ui"] == "primary" || attrs["type"] == "submit" || isSelected
-            let isSubtle = attrs["data-ui"] == "ghost" || attrs["data-ui"] == "subtle"
             let action: () -> Void = {
                 if attrs["type"] == "submit", let submit = formSubmit {
                     submit()
@@ -162,28 +162,18 @@ private struct YuaiNodeView: View {
                     host.sendUserEvent(nodeId: node.id, event: "click")
                 }
             }
-            if isPrimary {
-                Button(inlineText(children), action: action)
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.small)
-                    .disabled(isDisabled)
-            } else if isSubtle {
-                Button(inlineText(children), action: action)
-                    .buttonStyle(.plain)
-                    .foregroundStyle(mapColor(style["color"]) ?? .accentColor)
-                    .disabled(isDisabled)
-            } else {
-                Button(inlineText(children), action: action)
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-                    .disabled(isDisabled)
+            Button(action: action) {
+                Text(inlineText(children))
+                    .modifier(YuaiTextStyle(style: style, isMono: false, colorResolver: mapColor))
             }
+            .disabled(isDisabled)
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
         case "Form", "form":
             let submitAction: () -> Void = {
                 host.sendUserEvent(nodeId: node.id, event: "submit")
             }
-            VStack(alignment: .leading, spacing: parseSpacing(style["gap"]) ?? 10) {
+            VStack(alignment: .leading, spacing: parsePt(style["gap"]) ?? 0) {
                 ForEach(children) { child in
                     YuaiNodeView(host: host, node: child)
                 }
@@ -191,11 +181,20 @@ private struct YuaiNodeView: View {
             .environment(\.yuaiFormSubmit, submitAction)
             .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
-        case "ScrollView":
-            ScrollView {
-                VStack(alignment: .leading, spacing: parseSpacing(style["gap"]) ?? 10) {
-                    ForEach(children) { child in
-                        YuaiNodeView(host: host, node: child)
+        case "ScrollView", "ios::ScrollView":
+            let isHorizontal = attrs["axis"] == "horizontal" || style["overflow-x"] == "auto" || style["overflow-x"] == "scroll"
+            ScrollView(isHorizontal ? .horizontal : .vertical) {
+                if isHorizontal {
+                    HStack(alignment: parseVerticalAlignment(style["align-items"]), spacing: parsePt(style["gap"]) ?? 0) {
+                        ForEach(children) { child in
+                            YuaiNodeView(host: host, node: child)
+                        }
+                    }
+                } else {
+                    VStack(alignment: parseHorizontalAlignment(style["align-items"]), spacing: parsePt(style["gap"]) ?? 0) {
+                        ForEach(children) { child in
+                            YuaiNodeView(host: host, node: child)
+                        }
                     }
                 }
             }
@@ -203,102 +202,49 @@ private struct YuaiNodeView: View {
 
         case "Divider", "hr":
             Divider()
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
         case "Spacer":
-            Spacer(minLength: 4)
+            Spacer()
 
         case "List", "ul":
-            VStack(alignment: .leading, spacing: parseSpacing(style["gap"]) ?? 8) {
+            VStack(alignment: parseHorizontalAlignment(style["align-items"]), spacing: parsePt(style["gap"]) ?? 0) {
                 ForEach(children) { child in
                     YuaiNodeView(host: host, node: child)
                 }
             }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
         case "Item", "li":
-            let isDone = style["text-decoration"] == "line-through"
             let isClickable = events.contains("click")
-            HStack(spacing: 10) {
-                if children.allSatisfy({ $0.kind == "text" }) {
-                    Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
-                        .foregroundStyle(isDone ? Color.secondary : Color.accentColor)
-                        .font(.body)
-                    Text(inlineText(children))
-                        .strikethrough(isDone, color: .secondary)
-                        .foregroundStyle(mapColor(style["color"]) ?? .primary)
-                        .fontWeight(style["font-weight"] == "bold" ? .bold : .regular)
-                    Spacer(minLength: 0)
-                } else {
-                    ForEach(children) { child in
-                        YuaiNodeView(host: host, node: child)
-                    }
-                }
-            }
-            .padding(.vertical, 8)
-            .padding(.horizontal, 12)
-            .background(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(Color.secondary.opacity(0.1))
-            )
-            .contentShape(Rectangle())
-            .onTapGesture {
-                if isClickable {
-                    host.sendUserEvent(nodeId: node.id, event: "click")
-                }
-            }
-
-        case "Row":
-            let isClickable = events.contains("click")
-            let isScrollableBar = attrs["data-ui"] == "projects" || attrs["data-ui"] == "status-tabs"
-            let isIssueRow = attrs["data-ui"] == "issue-row"
-            let isSelected = attrs["data-selected"] == "true"
-            let rowContent = HStack(alignment: isIssueRow ? .top : .center, spacing: parseSpacing(style["gap"]) ?? 8) {
+            HStack(alignment: parseVerticalAlignment(style["align-items"]), spacing: parsePt(style["gap"]) ?? 0) {
                 ForEach(children) { child in
                     YuaiNodeView(host: host, node: child)
                 }
             }
-            if isScrollableBar {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    rowContent
-                }
-            } else if isIssueRow {
-                rowContent
-                    .padding(12)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .fill(isSelected ? Color.accentColor.opacity(0.12) : Color.secondary.opacity(0.08))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .stroke(isSelected ? Color.accentColor : Color.secondary.opacity(0.2), lineWidth: isSelected ? 1.5 : 1)
-                    )
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        if isClickable {
-                            host.sendUserEvent(nodeId: node.id, event: "click")
-                        }
-                    }
-            } else {
-                rowContent
-                    .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        if isClickable {
-                            host.sendUserEvent(nodeId: node.id, event: "click")
-                        }
-                    }
-            }
+            .modifier(YuaiTextStyle(style: style, isMono: false, colorResolver: mapColor))
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            .modifier(OptionalTapGesture(enabled: isClickable) {
+                host.sendUserEvent(nodeId: node.id, event: "click")
+            })
 
-        case "Text", "p", "Span", "span", "Code", "code":
-            let isStrike = style["text-decoration"] == "line-through"
-            let isMono = tag == "Code" || tag == "code" || style["font-family"] == "monospace"
-            let fontSize = parseSpacing(style["font-size"])
+        case "Row", "HStack", "ios::HStack":
+            let isClickable = events.contains("click")
+            HStack(alignment: parseVerticalAlignment(style["align-items"]), spacing: parsePt(style["gap"]) ?? 0) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            .modifier(OptionalTapGesture(enabled: isClickable) {
+                host.sendUserEvent(nodeId: node.id, event: "click")
+            })
+
+        case "Text", "p", "Span", "span", "Code", "code", "ios::Text":
+            let isMono = tag == "Code" || tag == "code"
             Text(inlineText(children))
-                .strikethrough(isStrike)
-                .font(fontSize.map { .system(size: $0, design: isMono ? .monospaced : .default) } ?? (isMono ? .caption.monospaced() : .body))
-                .foregroundStyle(mapColor(style["color"]) ?? (isMono ? .secondary : .primary))
-                .fontWeight(style["font-weight"] == "bold" || style["font-weight"] == "600" || style["font-weight"] == "700" ? .semibold : .regular)
-                .fixedSize(horizontal: false, vertical: true)
+                .modifier(YuaiTextStyle(style: style, isMono: isMono, colorResolver: mapColor))
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
         default:
             if children.count == 1,
@@ -307,18 +253,15 @@ private struct YuaiNodeView: View {
                 YuaiNodeView(host: host, node: only)
             } else {
                 let isClickable = events.contains("click")
-                VStack(alignment: .leading, spacing: parseSpacing(style["gap"]) ?? 10) {
+                VStack(alignment: parseHorizontalAlignment(style["align-items"]), spacing: parsePt(style["gap"]) ?? 0) {
                     ForEach(children) { child in
                         YuaiNodeView(host: host, node: child)
                     }
                 }
                 .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
-                .contentShape(Rectangle())
-                .onTapGesture {
-                    if isClickable {
-                        host.sendUserEvent(nodeId: node.id, event: "click")
-                    }
-                }
+                .modifier(OptionalTapGesture(enabled: isClickable) {
+                    host.sendUserEvent(nodeId: node.id, event: "click")
+                })
             }
         }
     }
@@ -330,18 +273,27 @@ private struct YuaiNodeView: View {
         }.joined(separator: " ")
     }
 
-    private func parseSpacing(_ raw: String?) -> CGFloat? {
-        guard let raw else { return nil }
-        let s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        if s.hasSuffix("rem"), let v = Double(s.dropLast(3)) {
-            return CGFloat(v * 16.0)
+    private func parseHorizontalAlignment(_ raw: String?) -> HorizontalAlignment {
+        switch raw?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "center": return .center
+        case "end", "flex-end", "trailing": return .trailing
+        default: return .leading
         }
-        if s.hasSuffix("px"), let v = Double(s.dropLast(2)) {
-            return CGFloat(v)
+    }
+
+    private func parseVerticalAlignment(_ raw: String?) -> VerticalAlignment {
+        switch raw?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "start", "flex-start", "top": return .top
+        case "end", "flex-end", "bottom": return .bottom
+        default: return .center
         }
-        if s.hasSuffix("pt"), let v = Double(s.dropLast(2)) {
-            return CGFloat(v)
-        }
+    }
+
+    private func parsePt(_ raw: String?) -> CGFloat? {
+        guard let s = raw?.trimmingCharacters(in: .whitespacesAndNewlines) else { return nil }
+        if s.hasSuffix("rem"), let v = Double(s.dropLast(3)) { return CGFloat(v * 16.0) }
+        if s.hasSuffix("px"), let v = Double(s.dropLast(2)) { return CGFloat(v) }
+        if s.hasSuffix("pt"), let v = Double(s.dropLast(2)) { return CGFloat(v) }
         return Double(s).map { CGFloat($0) }
     }
 
@@ -382,6 +334,29 @@ private struct YuaiNodeView: View {
     }
 }
 
+private struct OptionalNavigationTitle: ViewModifier {
+    let title: String?
+    func body(content: Content) -> some View {
+        if let title, !title.isEmpty {
+            content.navigationTitle(title)
+        } else {
+            content
+        }
+    }
+}
+
+private struct OptionalTapGesture: ViewModifier {
+    let enabled: Bool
+    let action: () -> Void
+    func body(content: Content) -> some View {
+        if enabled {
+            content.contentShape(Rectangle()).onTapGesture(perform: action)
+        } else {
+            content
+        }
+    }
+}
+
 private struct YuaiInputView: View {
     let placeholder: String
     let value: String
@@ -390,17 +365,12 @@ private struct YuaiInputView: View {
 
     var body: some View {
         TextField(placeholder, text: $localText)
-            .textFieldStyle(.roundedBorder)
             .onAppear { localText = value }
             .onChange(of: value) { _, newValue in
-                if localText != newValue {
-                    localText = newValue
-                }
+                if localText != newValue { localText = newValue }
             }
             .onChange(of: localText) { _, newValue in
-                if newValue != value {
-                    onInput(newValue)
-                }
+                if newValue != value { onInput(newValue) }
             }
     }
 }
@@ -413,18 +383,12 @@ private struct YuaiTextareaView: View {
 
     var body: some View {
         TextField(placeholder, text: $localText, axis: .vertical)
-            .lineLimit(3...6)
-            .textFieldStyle(.roundedBorder)
             .onAppear { localText = value }
             .onChange(of: value) { _, newValue in
-                if localText != newValue {
-                    localText = newValue
-                }
+                if localText != newValue { localText = newValue }
             }
             .onChange(of: localText) { _, newValue in
-                if newValue != value {
-                    onInput(newValue)
-                }
+                if newValue != value { onInput(newValue) }
             }
     }
 }
@@ -442,17 +406,12 @@ private struct YuaiSelectView: View {
                 Text(opt.1).tag(opt.0)
             }
         }
-        .pickerStyle(.menu)
         .onAppear { selection = value }
         .onChange(of: value) { _, newValue in
-            if selection != newValue {
-                selection = newValue
-            }
+            if selection != newValue { selection = newValue }
         }
         .onChange(of: selection) { _, newValue in
-            if newValue != value {
-                onChange(newValue)
-            }
+            if newValue != value { onChange(newValue) }
         }
     }
 }
@@ -464,22 +423,97 @@ private struct YuaiToggleView: View {
     @State private var localChecked: Bool = false
 
     var body: some View {
-        Toggle(label, isOn: $localChecked)
-            .labelsHidden()
+        let toggle = Toggle(label, isOn: $localChecked)
             .onAppear { localChecked = checked }
             .onChange(of: checked) { _, newValue in
-                if localChecked != newValue {
-                    localChecked = newValue
-                }
+                if localChecked != newValue { localChecked = newValue }
             }
             .onChange(of: localChecked) { _, newValue in
-                if newValue != checked {
-                    onChange(newValue)
-                }
+                if newValue != checked { onChange(newValue) }
             }
+        if label.isEmpty {
+            toggle.labelsHidden()
+        } else {
+            toggle
+        }
     }
 }
 
+/// Applies ONLY text styles explicitly passed down from Yuai.
+private struct YuaiTextStyle: ViewModifier {
+    let style: [String: String]
+    let isMono: Bool
+    let colorResolver: (String?) -> Color?
+
+    private func parsePt(_ raw: String?) -> CGFloat? {
+        guard let s = raw?.trimmingCharacters(in: .whitespacesAndNewlines) else { return nil }
+        if s.hasSuffix("rem"), let v = Double(s.dropLast(3)) { return CGFloat(v * 16.0) }
+        if s.hasSuffix("px"), let v = Double(s.dropLast(2)) { return CGFloat(v) }
+        if s.hasSuffix("pt"), let v = Double(s.dropLast(2)) { return CGFloat(v) }
+        return Double(s).map { CGFloat($0) }
+    }
+
+    private func parseWeight(_ raw: String?) -> Font.Weight? {
+        switch raw?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "100", "thin": return .thin
+        case "200", "extralight": return .ultraLight
+        case "300", "light": return .light
+        case "400", "normal", "regular": return .regular
+        case "500", "medium": return .medium
+        case "600", "semibold": return .semibold
+        case "700", "bold": return .bold
+        case "800", "extrabold": return .heavy
+        case "900", "black": return .black
+        default: return nil
+        }
+    }
+
+    func body(content: Content) -> some View {
+        let fontSize = parsePt(style["font-size"])
+        let mono = isMono || style["font-family"] == "monospace" || style["font-family"] == "mono"
+        let weight = parseWeight(style["font-weight"])
+        let fg = colorResolver(style["color"])
+        let isStrike = style["text-decoration"]?.contains("line-through") == true
+        let isUnderline = style["text-decoration"]?.contains("underline") == true
+
+        content
+            .modifier(OptionalFont(size: fontSize, mono: mono))
+            .modifier(OptionalWeight(weight: weight))
+            .modifier(OptionalForeground(color: fg))
+            .strikethrough(isStrike)
+            .underline(isUnderline)
+    }
+}
+
+private struct OptionalFont: ViewModifier {
+    let size: CGFloat?
+    let mono: Bool
+    func body(content: Content) -> some View {
+        if let size {
+            content.font(.system(size: size, design: mono ? .monospaced : .default))
+        } else if mono {
+            content.font(.system(.body, design: .monospaced))
+        } else {
+            content
+        }
+    }
+}
+
+private struct OptionalWeight: ViewModifier {
+    let weight: Font.Weight?
+    func body(content: Content) -> some View {
+        if let weight { content.fontWeight(weight) } else { content }
+    }
+}
+
+private struct OptionalForeground: ViewModifier {
+    let color: Color?
+    func body(content: Content) -> some View {
+        if let color { content.foregroundStyle(color) } else { content }
+    }
+}
+
+/// Applies ONLY layout/box styles explicitly passed down from Yuai.
 private struct YuaiContainerStyle: ViewModifier {
     let style: [String: String]
     let colorResolver: (String?) -> Color?
@@ -492,37 +526,121 @@ private struct YuaiContainerStyle: ViewModifier {
         return Double(s).map { CGFloat($0) }
     }
 
+    private func parseBorder(_ raw: String?) -> (CGFloat, Color)? {
+        guard let raw = raw?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !raw.isEmpty, raw != "none", raw != "0" else { return nil }
+        let parts = raw.split(separator: " ").map(String.init)
+        let width = parts.compactMap { parsePt($0) }.first ?? 1
+        let color = parts.compactMap { colorResolver($0) }.first ?? .primary
+        return (width, color)
+    }
+
     func body(content: Content) -> some View {
         let padAll = parsePt(style["padding"])
-        let padTop = parsePt(style["padding-top"] ?? style["padding-vertical"]) ?? padAll ?? 0
-        let padBottom = parsePt(style["padding-bottom"] ?? style["padding-vertical"]) ?? padAll ?? 0
-        let padLeading = parsePt(style["padding-left"] ?? style["padding-horizontal"]) ?? padAll ?? 0
-        let padTrailing = parsePt(style["padding-right"] ?? style["padding-horizontal"]) ?? padAll ?? 0
-        let radius = parsePt(style["corner-radius"] ?? style["border-radius"]) ?? 0
+        let padTop = parsePt(style["padding-top"] ?? style["padding-vertical"]) ?? padAll
+        let padBottom = parsePt(style["padding-bottom"] ?? style["padding-vertical"]) ?? padAll
+        let padLeading = parsePt(style["padding-left"] ?? style["padding-horizontal"]) ?? padAll
+        let padTrailing = parsePt(style["padding-right"] ?? style["padding-horizontal"]) ?? padAll
+        let hasPadding = padTop != nil || padBottom != nil || padLeading != nil || padTrailing != nil
+
+        let marginAll = parsePt(style["margin"])
+        let mTop = parsePt(style["margin-top"] ?? style["margin-vertical"]) ?? marginAll
+        let mBottom = parsePt(style["margin-bottom"] ?? style["margin-vertical"]) ?? marginAll
+        let mLeading = parsePt(style["margin-left"] ?? style["margin-horizontal"]) ?? marginAll
+        let mTrailing = parsePt(style["margin-right"] ?? style["margin-horizontal"]) ?? marginAll
+        let hasMargin = mTop != nil || mBottom != nil || mLeading != nil || mTrailing != nil
+
+        let radius = parsePt(style["corner-radius"] ?? style["border-radius"])
         let bg = colorResolver(style["background"] ?? style["background-color"])
-        let rawBorder = style["border"]?.trimmingCharacters(in: .whitespacesAndNewlines)
-        let hasBorder = rawBorder != nil && rawBorder != "none" && rawBorder != "0"
-        let opacity = style["opacity"].flatMap(Double.init).map { min(max($0, 0), 1) } ?? 1.0
+        let border = parseBorder(style["border"])
+        let opacity = style["opacity"].flatMap(Double.init).map { min(max($0, 0), 1) }
+        let isFullWidth = style["width"] == "100%"
+        let fixedWidth = isFullWidth ? nil : parsePt(style["width"])
+        let fixedHeight = parsePt(style["height"])
 
         content
-            .padding(EdgeInsets(top: padTop, leading: padLeading, bottom: padBottom, trailing: padTrailing))
-            .background(
-                Group {
-                    if let bg {
-                        RoundedRectangle(cornerRadius: radius, style: .continuous).fill(bg)
-                    }
-                }
+            .modifier(OptionalFrame(width: fixedWidth, height: fixedHeight, fullWidth: isFullWidth))
+            .modifier(OptionalEdgePadding(enabled: hasPadding, top: padTop ?? 0, leading: padLeading ?? 0, bottom: padBottom ?? 0, trailing: padTrailing ?? 0))
+            .modifier(OptionalBackground(color: bg, radius: radius ?? 0))
+            .modifier(OptionalClip(radius: radius))
+            .modifier(OptionalBorder(border: border, radius: radius ?? 0))
+            .modifier(OptionalOpacity(opacity: opacity))
+            .modifier(OptionalEdgePadding(enabled: hasMargin, top: mTop ?? 0, leading: mLeading ?? 0, bottom: mBottom ?? 0, trailing: mTrailing ?? 0))
+    }
+}
+
+private struct OptionalFrame: ViewModifier {
+    let width: CGFloat?
+    let height: CGFloat?
+    let fullWidth: Bool
+    func body(content: Content) -> some View {
+        if fullWidth {
+            content.frame(maxWidth: .infinity, alignment: .leading)
+        } else if width != nil || height != nil {
+            content.frame(width: width, height: height, alignment: .leading)
+        } else {
+            content
+        }
+    }
+}
+
+private struct OptionalEdgePadding: ViewModifier {
+    let enabled: Bool
+    let top: CGFloat
+    let leading: CGFloat
+    let bottom: CGFloat
+    let trailing: CGFloat
+    func body(content: Content) -> some View {
+        if enabled {
+            content.padding(EdgeInsets(top: top, leading: leading, bottom: bottom, trailing: trailing))
+        } else {
+            content
+        }
+    }
+}
+
+private struct OptionalBackground: ViewModifier {
+    let color: Color?
+    let radius: CGFloat
+    func body(content: Content) -> some View {
+        if let color {
+            content.background(RoundedRectangle(cornerRadius: radius, style: .continuous).fill(color))
+        } else {
+            content
+        }
+    }
+}
+
+private struct OptionalClip: ViewModifier {
+    let radius: CGFloat?
+    func body(content: Content) -> some View {
+        if let radius, radius > 0 {
+            content.clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+        } else {
+            content
+        }
+    }
+}
+
+private struct OptionalBorder: ViewModifier {
+    let border: (CGFloat, Color)?
+    let radius: CGFloat
+    func body(content: Content) -> some View {
+        if let (width, color) = border {
+            content.overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .stroke(color, lineWidth: width)
             )
-            .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
-            .overlay(
-                Group {
-                    if hasBorder {
-                        RoundedRectangle(cornerRadius: radius, style: .continuous)
-                            .stroke(Color.secondary.opacity(0.35), lineWidth: 1)
-                    }
-                }
-            )
-            .opacity(opacity)
+        } else {
+            content
+        }
+    }
+}
+
+private struct OptionalOpacity: ViewModifier {
+    let opacity: Double?
+    func body(content: Content) -> some View {
+        if let opacity { content.opacity(opacity) } else { content }
     }
 }
 
@@ -544,21 +662,13 @@ private struct YuaiAccessibilityModifier: ViewModifier {
 private struct OptionalA11yLabel: ViewModifier {
     let label: String?
     func body(content: Content) -> some View {
-        if let label, !label.isEmpty {
-            content.accessibilityLabel(label)
-        } else {
-            content
-        }
+        if let label, !label.isEmpty { content.accessibilityLabel(label) } else { content }
     }
 }
 
 private struct OptionalA11yHint: ViewModifier {
     let hint: String?
     func body(content: Content) -> some View {
-        if let hint, !hint.isEmpty {
-            content.accessibilityHint(hint)
-        } else {
-            content
-        }
+        if let hint, !hint.isEmpty { content.accessibilityHint(hint) } else { content }
     }
 }
