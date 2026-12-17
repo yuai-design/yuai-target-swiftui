@@ -301,17 +301,23 @@ private struct YuaiNodeView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
         default:
-            let isClickable = events.contains("click")
-            VStack(alignment: .leading, spacing: parseSpacing(style["gap"]) ?? 10) {
-                ForEach(children) { child in
-                    YuaiNodeView(host: host, node: child)
+            if children.count == 1,
+               let only = children.first,
+               only.tag == "ios::NavigationStack" || only.tag == "macos::NavigationStack" {
+                YuaiNodeView(host: host, node: only)
+            } else {
+                let isClickable = events.contains("click")
+                VStack(alignment: .leading, spacing: parseSpacing(style["gap"]) ?? 10) {
+                    ForEach(children) { child in
+                        YuaiNodeView(host: host, node: child)
+                    }
                 }
-            }
-            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
-            .contentShape(Rectangle())
-            .onTapGesture {
-                if isClickable {
-                    host.sendUserEvent(nodeId: node.id, event: "click")
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    if isClickable {
+                        host.sendUserEvent(nodeId: node.id, event: "click")
+                    }
                 }
             }
         }
