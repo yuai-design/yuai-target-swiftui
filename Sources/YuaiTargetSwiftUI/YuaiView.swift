@@ -196,7 +196,7 @@ private struct YuaiNodeView: View {
             .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
         case "ScrollView", "ios::ScrollView":
-            let isHorizontal = attrs["axis"] == "horizontal" || style["overflow-x"] == "auto" || style["overflow-x"] == "scroll"
+            let isHorizontal = attrs["axes"] == "horizontal" || attrs["axis"] == "horizontal" || style["overflow-x"] == "auto" || style["overflow-x"] == "scroll"
             ScrollView(isHorizontal ? .horizontal : .vertical) {
                 if isHorizontal {
                     HStack(alignment: parseVerticalAlignment(style["align-items"]), spacing: parsePt(style["gap"]) ?? 0) {

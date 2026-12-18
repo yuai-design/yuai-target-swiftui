@@ -829,6 +829,7 @@ module std {
   component Button {
     property label: String = ""
     property disabled: Bool = false
+    property type: String = "button"
     event click()
     fun render {
       <ios::Button title={label} disabled={disabled} onAction={emit click()}>
