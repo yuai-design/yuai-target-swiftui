@@ -1,5 +1,5 @@
 // Yuai Direct-Binding Target Manifest for Apple macOS (SwiftUI)
-// Universal single-file manifest: authentic SwiftUI macOS platform surface + `module std` adapters.
+// Universal single-file manifest: authentic SwiftUI macOS platform surface + `module generic` adapters.
 
 port macos {
   form: desktop
@@ -816,7 +816,7 @@ port macos {
   }
 }
 
-module std {
+module generic {
   component Box {
     fun render {
       <macos::VStack alignment="leading" spacing={0.0}>

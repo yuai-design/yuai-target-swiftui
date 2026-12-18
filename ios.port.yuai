@@ -1,5 +1,5 @@
 // Yuai Direct-Binding Target Manifest for Apple iOS (SwiftUI)
-// Universal single-file manifest: authentic SwiftUI iOS platform surface + `module std` adapters.
+// Universal single-file manifest: authentic SwiftUI iOS platform surface + `module generic` adapters.
 
 port ios {
   form: mobile
@@ -774,7 +774,7 @@ port ios {
   }
 }
 
-module std {
+module generic {
   component Box {
     fun render {
       <ios::VStack alignment="leading" spacing={0.0}>
