@@ -3,6 +3,7 @@
 
 port ios {
   form: mobile
+  default_version: 17.0
   capabilities: [touch, safe_area, rich_layout]
   protocols: [a11y, focus]
 
@@ -250,6 +251,7 @@ port ios {
     slot default
   }
 
+  @available(since: 16.0)
   provides component Grid {
     doc: "SwiftUI static two-dimensional aligned grid layout container."
     styles: [view_frame, stack_layout, visual_surface, ios_interaction]
@@ -464,6 +466,7 @@ port ios {
     slot default
   }
 
+  @available(since: 16.0)
   provides component ShareLink {
     doc: "iOS native SwiftUI share button presenting the system activity share sheet."
     styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
@@ -596,6 +599,7 @@ port ios {
     slot label
   }
 
+  @available(since: 16.0)
   provides component Gauge {
     doc: "SwiftUI bounded value gauge supporting linear and circular capacity styles."
     styles: [view_frame, visual_surface, typography, control_style, ios_interaction]
@@ -646,6 +650,7 @@ port ios {
 
   // ---- Navigation & Presentation ----
 
+  @available(since: 16.0)
   provides component NavigationStack {
     doc: "iOS SwiftUI navigation stack with native large title bar, toolbar placements, and interactive swipe-back gesture."
     styles: [view_frame, visual_surface, typography, ios_interaction]
@@ -661,6 +666,7 @@ port ios {
     slot title
   }
 
+  @available(since: 16.0)
   provides component NavigationSplitView {
     doc: "iOS adaptive two- or three-column split navigation container that collapses to a stack on compact widths."
     styles: [view_frame, visual_surface, ios_interaction]
@@ -753,6 +759,7 @@ port ios {
     slot default
   }
 
+  @available(since: 16.0)
   provides component PhotosPicker {
     doc: "iOS native PhotosUI system photo and video library picker."
     styles: [view_frame, visual_surface, typography, control_style, ios_interaction]

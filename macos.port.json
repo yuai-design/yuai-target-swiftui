@@ -20788,6 +20788,7 @@
       "for_target": null,
       "compatible_targets": [],
       "form": "desktop",
+      "default_version": "14.0",
       "capabilities": [
         "hover",
         "pointer",
@@ -20805,47 +20806,89 @@
           "ty": "String",
           "required": false,
           "default": null,
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "disabled",
           "ty": "Bool",
           "required": false,
           "default": false,
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "hidden",
           "ty": "Bool",
           "required": false,
           "default": false,
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "helpTooltip",
           "ty": "String",
           "required": false,
           "default": null,
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "textSelection",
           "ty": "Bool",
           "required": false,
           "default": false,
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         }
       ],
       "global_events": [
         {
           "name": "click",
           "params": [],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "tap",
           "params": [],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "hover",
@@ -20856,27 +20899,57 @@
               "default": null
             }
           ],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "appear",
           "params": [],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "disappear",
           "params": [],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "focus",
           "params": [],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "blur",
           "params": [],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "key",
@@ -20887,7 +20960,13 @@
               "default": null
             }
           ],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         },
         {
           "name": "keydown",
@@ -20898,7 +20977,13 @@
               "default": null
             }
           ],
-          "doc": null
+          "doc": null,
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          }
         }
       ],
       "style_types": {
@@ -21355,6 +21440,9 @@
           "transition": "any"
         }
       },
+      "style_group_availability": {},
+      "style_availability": {},
+      "variant_availability": {},
       "primitives": [],
       "widgets": [
         "Alert",
@@ -21427,14 +21515,26 @@
               "ty": "String",
               "required": false,
               "default": "center",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "spacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -21450,7 +21550,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "HStack",
@@ -21461,14 +21568,26 @@
               "ty": "String",
               "required": false,
               "default": "center",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "spacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -21484,7 +21603,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "ZStack",
@@ -21495,7 +21621,13 @@
               "ty": "String",
               "required": false,
               "default": "center",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -21511,7 +21643,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "LazyVStack",
@@ -21522,21 +21661,39 @@
               "ty": "String",
               "required": false,
               "default": "center",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "spacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "pinnedViews",
               "ty": "String",
               "required": false,
               "default": "none",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -21552,7 +21709,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "LazyHStack",
@@ -21563,21 +21727,39 @@
               "ty": "String",
               "required": false,
               "default": "center",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "spacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "pinnedViews",
               "ty": "String",
               "required": false,
               "default": "none",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -21593,7 +21775,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "LazyVGrid",
@@ -21604,42 +21793,78 @@
               "ty": "Int",
               "required": false,
               "default": 2,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "minItemWidth",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "spacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "columnSpacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "alignment",
               "ty": "String",
               "required": false,
               "default": "center",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "pinnedViews",
               "ty": "String",
               "required": false,
               "default": "none",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -21654,7 +21879,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "LazyHGrid",
@@ -21665,42 +21897,78 @@
               "ty": "Int",
               "required": false,
               "default": 2,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "minItemHeight",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "spacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "rowSpacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "alignment",
               "ty": "String",
               "required": false,
               "default": "center",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "pinnedViews",
               "ty": "String",
               "required": false,
               "default": "none",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -21715,7 +21983,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Grid",
@@ -21726,21 +22001,39 @@
               "ty": "String",
               "required": false,
               "default": "center",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "horizontalSpacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "verticalSpacing",
               "ty": "Float",
               "required": false,
               "default": 8.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -21755,7 +22048,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": "13.0",
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "GridRow",
@@ -21766,7 +22066,13 @@
               "ty": "String",
               "required": false,
               "default": "center",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -21780,7 +22086,14 @@
             "visual_surface"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Spacer",
@@ -21791,7 +22104,13 @@
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -21803,7 +22122,14 @@
             "view_frame"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Divider",
@@ -21819,7 +22145,14 @@
             "visual_surface"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "ScrollView",
@@ -21830,14 +22163,26 @@
               "ty": "String",
               "required": false,
               "default": "vertical",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "showsIndicators",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -21853,7 +22198,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "List",
@@ -21864,14 +22216,26 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "style",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -21884,12 +22248,24 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "refresh",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -21905,7 +22281,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Form",
@@ -21916,14 +22299,26 @@
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
             {
               "name": "submit",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -21939,7 +22334,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Section",
@@ -21950,28 +22352,52 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "footer",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "collapsible",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "expanded",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -21984,7 +22410,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -22001,7 +22433,14 @@
             "typography"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Group",
@@ -22019,7 +22458,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "GroupBox",
@@ -22030,7 +22476,13 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -22048,7 +22500,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "LabeledContent",
@@ -22059,14 +22518,26 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "value",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -22083,7 +22554,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "DisclosureGroup",
@@ -22094,14 +22572,26 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "expanded",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -22114,7 +22604,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -22131,7 +22627,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "OutlineGroup",
@@ -22142,21 +22645,39 @@
               "ty": "List(Any)",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "childrenKey",
               "ty": "String",
               "required": false,
               "default": "children",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "selection",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -22169,7 +22690,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "expandChange",
@@ -22185,7 +22712,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -22199,7 +22732,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "ContentUnavailableView",
@@ -22210,28 +22750,52 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "systemImage",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "description",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "searchQuery",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -22250,7 +22814,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "TimelineView",
@@ -22261,21 +22832,39 @@
               "ty": "String",
               "required": false,
               "default": "periodic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "interval",
               "ty": "Float",
               "required": false,
               "default": 1.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "paused",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -22288,7 +22877,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -22301,7 +22896,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Text",
@@ -22312,14 +22914,26 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "verbatim",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -22334,7 +22948,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Label",
@@ -22345,21 +22966,39 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "systemImage",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "style",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -22377,7 +23016,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Image",
@@ -22388,49 +23034,91 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "systemName",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "alt",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "resizable",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "contentMode",
               "ty": "String",
               "required": false,
               "default": "fit",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "renderingMode",
               "ty": "String",
               "required": false,
               "default": "original",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "interpolation",
               "ty": "String",
               "required": false,
               "default": "medium",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -22450,7 +23138,14 @@
               "cover"
             ]
           },
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "AsyncImage",
@@ -22461,35 +23156,65 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "alt",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "scale",
               "ty": "Float",
               "required": false,
               "default": 1.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "contentMode",
               "ty": "String",
               "required": false,
               "default": "fit",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
             {
               "name": "load",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "error",
@@ -22500,7 +23225,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -22522,7 +23253,14 @@
               "cover"
             ]
           },
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Canvas",
@@ -22533,21 +23271,39 @@
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "colorMode",
               "ty": "String",
               "required": false,
               "default": "nonLinear",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "rendersAsynchronously",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -22565,7 +23321,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -22580,7 +23342,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Button",
@@ -22591,28 +23360,52 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "systemImage",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "role",
               "ty": "String",
               "required": false,
               "default": "none",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
             {
               "name": "action",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -22627,7 +23420,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Link",
@@ -22638,14 +23438,26 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "title",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -22661,7 +23473,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "ShareLink",
@@ -22672,35 +23491,65 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "subject",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "message",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "label",
               "ty": "String",
               "required": false,
               "default": "Share",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "systemImage",
               "ty": "String",
               "required": false,
               "default": "square.and.arrow.up",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -22718,7 +23567,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": "13.0",
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "TextField",
@@ -22729,35 +23585,65 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "prompt",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "axis",
               "ty": "String",
               "required": false,
               "default": "horizontal",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "style",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "submitLabel",
               "ty": "String",
               "required": false,
               "default": "return",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -22770,7 +23656,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "change",
@@ -22781,7 +23673,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "submit",
@@ -22792,7 +23690,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -22809,7 +23713,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "SecureField",
@@ -22820,28 +23731,52 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "placeholder",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "textContentType",
               "ty": "String",
               "required": false,
               "default": "password",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "submitLabel",
               "ty": "String",
               "required": false,
               "default": "return",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -22854,7 +23789,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "change",
@@ -22865,7 +23806,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "submit",
@@ -22876,7 +23823,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -22893,7 +23846,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "TextEditor",
@@ -22904,28 +23864,52 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "placeholder",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "autocorrection",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "scrollContentBackground",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -22938,7 +23922,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "change",
@@ -22949,7 +23939,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -22964,7 +23960,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Toggle",
@@ -22975,28 +23978,52 @@
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "label",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "systemImage",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "style",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -23009,7 +24036,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23026,7 +24059,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Slider",
@@ -23037,35 +24077,65 @@
               "ty": "Float",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "min",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "max",
               "ty": "Float",
               "required": false,
               "default": 1.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "step",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "label",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -23078,7 +24148,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "editingChanged",
@@ -23089,7 +24165,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23107,7 +24189,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Stepper",
@@ -23118,35 +24207,65 @@
               "ty": "Float",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "min",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "max",
               "ty": "Float",
               "required": false,
               "default": 100.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "step",
               "ty": "Float",
               "required": false,
               "default": 1.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "label",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -23159,17 +24278,35 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "increment",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "decrement",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23186,7 +24323,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Picker",
@@ -23197,21 +24341,39 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "label",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "style",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -23224,7 +24386,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23241,7 +24409,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "DatePicker",
@@ -23252,42 +24427,78 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "label",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "displayedComponents",
               "ty": "String",
               "required": false,
               "default": "dateAndTime",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "style",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "minDate",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "maxDate",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -23300,7 +24511,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23317,7 +24534,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "ColorPicker",
@@ -23328,21 +24552,39 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "label",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "supportsOpacity",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -23355,7 +24597,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23372,7 +24620,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Gauge",
@@ -23383,35 +24638,65 @@
               "ty": "Float",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "min",
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "max",
               "ty": "Float",
               "required": false,
               "default": 1.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "label",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "style",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -23432,7 +24717,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": "13.0",
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "ProgressView",
@@ -23443,35 +24735,65 @@
               "ty": "Float",
               "required": false,
               "default": 0.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "total",
               "ty": "Float",
               "required": false,
               "default": 1.0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "indeterminate",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "label",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "style",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -23490,7 +24812,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Menu",
@@ -23501,28 +24830,52 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "systemImage",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "order",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
             {
               "name": "primaryAction",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "select",
@@ -23533,7 +24886,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23550,7 +24909,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "ContextMenu",
@@ -23561,7 +24927,13 @@
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -23574,7 +24946,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23589,7 +24967,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "NavigationStack",
@@ -23600,28 +24985,52 @@
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "subtitle",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "barHidden",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "path",
               "ty": "List(String)",
               "required": false,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -23634,7 +25043,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "pop",
@@ -23645,7 +25060,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23662,7 +25083,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": "13.0",
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "NavigationSplitView",
@@ -23673,35 +25101,65 @@
               "ty": "Int",
               "required": false,
               "default": 240,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "minSidebarWidth",
               "ty": "Int",
               "required": false,
               "default": 180,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "maxSidebarWidth",
               "ty": "Int",
               "required": false,
               "default": 400,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "columnVisibility",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "style",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -23714,7 +25172,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23731,7 +25195,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": "13.0",
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "NavigationLink",
@@ -23742,14 +25213,26 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "label",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -23762,7 +25245,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23779,7 +25268,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "TabView",
@@ -23790,14 +25286,26 @@
               "ty": "Int",
               "required": false,
               "default": 0,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "style",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -23810,7 +25318,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23823,7 +25337,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Sheet",
@@ -23834,28 +25355,52 @@
               "ty": "Bool",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "interactiveDismissDisabled",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "sizing",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
             {
               "name": "dismiss",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23868,7 +25413,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Popover",
@@ -23879,21 +25431,39 @@
               "ty": "Bool",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "arrowEdge",
               "ty": "String",
               "required": false,
               "default": "bottom",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
             {
               "name": "dismiss",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23908,7 +25478,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Alert",
@@ -23919,21 +25496,39 @@
               "ty": "Bool",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "title",
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "message",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -23946,12 +25541,24 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "dismiss",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -23967,7 +25574,14 @@
             "typography"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "ConfirmationDialog",
@@ -23978,28 +25592,52 @@
               "ty": "Bool",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "title",
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "message",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "titleVisibility",
               "ty": "String",
               "required": false,
               "default": "automatic",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -24012,12 +25650,24 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "dismiss",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -24033,7 +25683,14 @@
             "typography"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "HSplitView",
@@ -24044,7 +25701,13 @@
               "ty": "Int",
               "required": false,
               "default": 120,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -24059,7 +25722,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "VSplitView",
@@ -24070,7 +25740,13 @@
               "ty": "Int",
               "required": false,
               "default": 100,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -24085,7 +25761,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Table",
@@ -24096,49 +25779,91 @@
               "ty": "List(Any)",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "columns",
               "ty": "List(String)",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "selection",
               "ty": "List(String)",
               "required": false,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "multiSelect",
               "ty": "Bool",
               "required": false,
               "default": false,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "sortBy",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "sortOrder",
               "ty": "String",
               "required": false,
               "default": "ascending",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "style",
               "ty": "String",
               "required": false,
               "default": "inset",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -24151,7 +25876,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "sort",
@@ -24167,7 +25898,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "rowActivate",
@@ -24178,7 +25915,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -24195,7 +25938,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "SettingsLink",
@@ -24206,7 +25956,13 @@
               "ty": "String",
               "required": false,
               "default": "Settings...",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [],
@@ -24222,7 +25978,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "MenuBarExtra",
@@ -24233,28 +25996,52 @@
               "ty": "String",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "systemImage",
               "ty": "String",
               "required": false,
               "default": "",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "inserted",
               "ty": "Bool",
               "required": false,
               "default": true,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "style",
               "ty": "String",
               "required": false,
               "default": "menu",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -24267,7 +26054,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -24283,7 +26076,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "Inspector",
@@ -24294,35 +26094,65 @@
               "ty": "Bool",
               "required": true,
               "default": null,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "columnWidth",
               "ty": "Int",
               "required": false,
               "default": 280,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "minWidth",
               "ty": "Int",
               "required": false,
               "default": 200,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             },
             {
               "name": "maxWidth",
               "ty": "Int",
               "required": false,
               "default": 420,
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
             {
               "name": "dismiss",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -24337,7 +26167,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "PasteButton",
@@ -24348,7 +26185,13 @@
               "ty": "List(String)",
               "required": false,
               "default": "public.utf8-plain-text",
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "events": [
@@ -24361,7 +26204,13 @@
                   "default": null
                 }
               ],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -24376,7 +26225,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         },
         {
           "name": "RenameButton",
@@ -24386,7 +26242,13 @@
             {
               "name": "rename",
               "params": [],
-              "doc": null
+              "doc": null,
+              "availability": {
+                "since": null,
+                "deprecated": null,
+                "removed": null,
+                "note": null
+              }
             }
           ],
           "slots": {
@@ -24401,7 +26263,14 @@
             "macos_desktop"
           ],
           "styles": {},
-          "omit_styles": []
+          "omit_styles": [],
+          "availability": {
+            "since": null,
+            "deprecated": null,
+            "removed": null,
+            "note": null
+          },
+          "style_availability": {}
         }
       ],
       "enums": [],

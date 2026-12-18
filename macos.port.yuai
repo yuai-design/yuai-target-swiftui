@@ -3,6 +3,7 @@
 
 port macos {
   form: desktop
+  default_version: 14.0
   capabilities: [hover, pointer, rich_layout]
   protocols: [a11y, tooltip, focus, shortcuts]
 
@@ -255,6 +256,7 @@ port macos {
     slot default
   }
 
+  @available(since: 13.0)
   provides component Grid {
     doc: "SwiftUI static two-dimensional aligned grid layout container."
     styles: [view_frame, stack_layout, visual_surface, macos_desktop]
@@ -469,6 +471,7 @@ port macos {
     slot default
   }
 
+  @available(since: 13.0)
   provides component ShareLink {
     doc: "macOS native SwiftUI share button opening the macOS sharing services menu."
     styles: [view_frame, visual_surface, typography, control_style, macos_desktop]
@@ -595,6 +598,7 @@ port macos {
     slot label
   }
 
+  @available(since: 13.0)
   provides component Gauge {
     doc: "SwiftUI bounded value gauge supporting linear and circular capacity styles."
     styles: [view_frame, visual_surface, typography, control_style, macos_desktop]
@@ -644,6 +648,7 @@ port macos {
 
   // ---- Navigation & Presentation ----
 
+  @available(since: 13.0)
   provides component NavigationStack {
     doc: "macOS SwiftUI navigation stack with window titlebar integration and back navigation."
     styles: [view_frame, visual_surface, typography, macos_desktop]
@@ -658,6 +663,7 @@ port macos {
     slot title
   }
 
+  @available(since: 13.0)
   provides component NavigationSplitView {
     doc: "macOS SwiftUI vibrant sidebar/content/detail split navigation view with resizable columns."
     styles: [view_frame, visual_surface, macos_desktop]
