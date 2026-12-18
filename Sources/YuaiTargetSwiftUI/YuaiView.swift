@@ -1,4 +1,7 @@
 import SwiftUI
+#if canImport(PhotosUI)
+import PhotosUI
+#endif
 
 /// Environment hook so `<Button type="submit">` inside a `<Form>` triggers the enclosing form's `submit` event.
 private struct YuaiFormSubmitKey: EnvironmentKey {
@@ -389,13 +392,431 @@ private struct YuaiNodeView: View {
                 }
             }
 
-        case "LabeledContent", "ios::LabeledContent":
+        case "LabeledContent", "ios::LabeledContent", "macos::LabeledContent":
             LabeledContent(attrs["label"] ?? "") {
                 ForEach(children) { child in
                     YuaiNodeView(host: host, node: child)
                 }
             }
             .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "LazyVGrid", "ios::LazyVGrid", "macos::LazyVGrid":
+            let colSpacing = parsePt(attrs["columnSpacing"] ?? style["column-gap"] ?? style["gap"])
+            let rowSpacing = parsePt(attrs["spacing"] ?? style["row-gap"] ?? style["gap"])
+            let columns: [GridItem] = {
+                if let minW = parsePt(attrs["minItemWidth"]), minW > 0 {
+                    return [GridItem(.adaptive(minimum: minW), spacing: colSpacing)]
+                }
+                let count = max(1, Int(attrs["columns"] ?? "") ?? 2)
+                return Array(repeating: GridItem(.flexible(), spacing: colSpacing), count: count)
+            }()
+            LazyVGrid(columns: columns, alignment: parseHorizontalAlignment(style["align-items"]), spacing: rowSpacing) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "LazyHGrid", "ios::LazyHGrid", "macos::LazyHGrid":
+            let rowSpacing = parsePt(attrs["rowSpacing"] ?? style["row-gap"] ?? style["gap"])
+            let colSpacing = parsePt(attrs["spacing"] ?? style["column-gap"] ?? style["gap"])
+            let rows: [GridItem] = {
+                if let minH = parsePt(attrs["minItemHeight"]), minH > 0 {
+                    return [GridItem(.adaptive(minimum: minH), spacing: rowSpacing)]
+                }
+                let count = max(1, Int(attrs["rows"] ?? "") ?? 2)
+                return Array(repeating: GridItem(.flexible(), spacing: rowSpacing), count: count)
+            }()
+            LazyHGrid(rows: rows, alignment: parseVerticalAlignment(style["align-items"]), spacing: colSpacing) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "OutlineGroup", "ios::OutlineGroup", "macos::OutlineGroup":
+            OutlineGroup(children, children: \.yuaiOutlineChildren) { child in
+                YuaiNodeView(host: host, node: child)
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "ContentUnavailableView", "ios::ContentUnavailableView", "macos::ContentUnavailableView":
+            if let query = attrs["searchQuery"], (attrs["title"] ?? "").isEmpty {
+                if query.isEmpty {
+                    ContentUnavailableView.search
+                        .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+                } else {
+                    ContentUnavailableView.search(text: query)
+                        .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+                }
+            } else {
+                ContentUnavailableView {
+                    if let sysImg = attrs["systemImage"], !sysImg.isEmpty {
+                        Label(attrs["title"] ?? "", systemImage: sysImg)
+                    } else {
+                        Text(attrs["title"] ?? "")
+                    }
+                } description: {
+                    if let desc = attrs["description"], !desc.isEmpty {
+                        Text(desc)
+                    }
+                } actions: {
+                    ForEach(children) { child in
+                        YuaiNodeView(host: host, node: child)
+                    }
+                }
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            }
+
+        case "TimelineView", "ios::TimelineView", "macos::TimelineView":
+            let interval = max(0.05, attrs["interval"].flatMap(Double.init) ?? 1.0)
+            let paused = attrs["paused"] == "true"
+            if attrs["schedule"] == "animation" {
+                TimelineView(.animation(paused: paused)) { _ in
+                    Group {
+                        ForEach(children) { child in
+                            YuaiNodeView(host: host, node: child)
+                        }
+                    }
+                }
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            } else {
+                TimelineView(.periodic(from: .now, by: interval)) { _ in
+                    Group {
+                        ForEach(children) { child in
+                            YuaiNodeView(host: host, node: child)
+                        }
+                    }
+                }
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            }
+
+        case "AsyncImage", "ios::AsyncImage", "macos::AsyncImage":
+            let scale = attrs["scale"].flatMap(Double.init).map { CGFloat($0) } ?? 1.0
+            let isFill = attrs["contentMode"] == "fill"
+            AsyncImage(url: attrs["url"].flatMap(URL.init(string:)), scale: scale) { phase in
+                switch phase {
+                case .success(let image):
+                    if isFill {
+                        image.resizable().scaledToFill()
+                    } else {
+                        image.resizable().scaledToFit()
+                    }
+                case .failure:
+                    EmptyView()
+                case .empty:
+                    ProgressView()
+                @unknown default:
+                    EmptyView()
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "Canvas", "ios::Canvas", "macos::Canvas":
+            let opaque = attrs["opaque"] == "true"
+            let asyncRender = attrs["rendersAsynchronously"] == "true"
+            Canvas(opaque: opaque, rendersAsynchronously: asyncRender) { _, _ in }
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "ShareLink", "ios::ShareLink", "macos::ShareLink":
+            let item = attrs["item"] ?? ""
+            let subjectText = attrs["subject"].map(Text.init)
+            let messageText = attrs["message"].map(Text.init)
+            if let sysImg = attrs["systemImage"], !sysImg.isEmpty {
+                ShareLink(item: item, subject: subjectText, message: messageText) {
+                    Label(attrs["label"] ?? inlineText(children), systemImage: sysImg)
+                }
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            } else {
+                ShareLink(item: item, subject: subjectText, message: messageText) {
+                    if children.isEmpty {
+                        Text(attrs["label"] ?? "")
+                    } else {
+                        ForEach(children) { child in
+                            YuaiNodeView(host: host, node: child)
+                        }
+                    }
+                }
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            }
+
+        case "DatePicker", "ios::DatePicker", "macos::DatePicker":
+            YuaiDatePickerView(
+                label: attrs["label"] ?? "",
+                value: attrs["value"] ?? "",
+                displayedComponents: attrs["displayedComponents"] ?? "date",
+                onChange: { iso in host.sendUserEvent(nodeId: node.id, event: "change", payload: iso) }
+            )
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "ColorPicker", "ios::ColorPicker", "macos::ColorPicker":
+            YuaiColorPickerView(
+                label: attrs["label"] ?? "",
+                value: attrs["value"] ?? "",
+                supportsOpacity: attrs["supportsOpacity"] != "false",
+                colorResolver: mapColor,
+                onChange: { hex in host.sendUserEvent(nodeId: node.id, event: "change", payload: hex) }
+            )
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "Gauge", "ios::Gauge", "macos::Gauge":
+            let val = attrs["value"].flatMap(Double.init) ?? 0
+            let minVal = attrs["min"].flatMap(Double.init) ?? 0
+            let maxVal = max(attrs["max"].flatMap(Double.init) ?? 1, minVal + 0.001)
+            Gauge(value: min(max(val, minVal), maxVal), in: minVal...maxVal) {
+                Text(attrs["label"] ?? inlineText(children))
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "ContextMenu", "ios::ContextMenu", "macos::ContextMenu":
+            let menuItems = children.filter { $0.attrs?["slot"] == "menu" }
+            let contentItems = children.filter { $0.attrs?["slot"] != "menu" }
+            Group {
+                ForEach(contentItems) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .contextMenu {
+                ForEach(menuItems) { item in
+                    YuaiNodeView(host: host, node: item)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "NavigationSplitView", "ios::NavigationSplitView", "macos::NavigationSplitView":
+            let sidebarNodes = children.filter { $0.attrs?["slot"] == "sidebar" }
+            let detailNodes = children.filter { $0.attrs?["slot"] == "detail" }
+            NavigationSplitView {
+                if !sidebarNodes.isEmpty {
+                    ForEach(sidebarNodes) { child in
+                        YuaiNodeView(host: host, node: child)
+                    }
+                } else if let first = children.first {
+                    YuaiNodeView(host: host, node: first)
+                }
+            } detail: {
+                if !detailNodes.isEmpty {
+                    ForEach(detailNodes) { child in
+                        YuaiNodeView(host: host, node: child)
+                    }
+                } else {
+                    ForEach(Array(children.dropFirst())) { child in
+                        YuaiNodeView(host: host, node: child)
+                    }
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "NavigationLink", "ios::NavigationLink", "macos::NavigationLink":
+            let destNodes = children.filter { $0.attrs?["slot"] == "destination" }
+            let labelNodes = children.filter { $0.attrs?["slot"] != "destination" }
+            NavigationLink {
+                ForEach(destNodes) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            } label: {
+                if !labelNodes.isEmpty {
+                    ForEach(labelNodes) { child in
+                        YuaiNodeView(host: host, node: child)
+                    }
+                } else {
+                    Text(attrs["label"] ?? "")
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "Sheet", "ios::Sheet", "macos::Sheet":
+            YuaiSheetView(
+                presented: attrs["presented"] == "true",
+                onDismiss: { host.sendUserEvent(nodeId: node.id, event: "dismiss") }
+            ) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "Popover", "ios::Popover", "macos::Popover":
+            let anchorNodes = children.filter { $0.attrs?["slot"] == "anchor" }
+            let contentNodes = children.filter { $0.attrs?["slot"] != "anchor" }
+            YuaiPopoverView(
+                presented: attrs["presented"] == "true",
+                onDismiss: { host.sendUserEvent(nodeId: node.id, event: "dismiss") },
+                anchor: {
+                    ForEach(anchorNodes) { child in
+                        YuaiNodeView(host: host, node: child)
+                    }
+                },
+                popoverContent: {
+                    ForEach(contentNodes) { child in
+                        YuaiNodeView(host: host, node: child)
+                    }
+                }
+            )
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "Alert", "ios::Alert", "macos::Alert":
+            YuaiAlertView(
+                presented: attrs["presented"] == "true",
+                title: attrs["title"] ?? "",
+                message: attrs["message"] ?? "",
+                onDismiss: { host.sendUserEvent(nodeId: node.id, event: "dismiss") }
+            ) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "ConfirmationDialog", "ios::ConfirmationDialog", "macos::ConfirmationDialog":
+            YuaiConfirmationDialogView(
+                presented: attrs["presented"] == "true",
+                title: attrs["title"] ?? "",
+                message: attrs["message"] ?? "",
+                onDismiss: { host.sendUserEvent(nodeId: node.id, event: "dismiss") }
+            ) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "FullScreenCover", "ios::FullScreenCover":
+            YuaiFullScreenCoverView(
+                presented: attrs["presented"] == "true",
+                onDismiss: { host.sendUserEvent(nodeId: node.id, event: "dismiss") }
+            ) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "PhotosPicker", "ios::PhotosPicker":
+            YuaiPhotosPickerView(
+                label: attrs["label"] ?? inlineText(children),
+                maxSelectionCount: attrs["maxSelectionCount"].flatMap(Int.init),
+                onSelect: { ids in host.sendUserEvent(nodeId: node.id, event: "select", payload: ids) }
+            )
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "EditButton", "ios::EditButton":
+            #if os(iOS)
+            EditButton()
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            #else
+            Button(attrs["editing"] == "true" ? "Done" : "Edit") {
+                host.sendUserEvent(nodeId: node.id, event: "toggle")
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            #endif
+
+        case "HSplitView", "macos::HSplitView":
+            #if os(macOS)
+            HSplitView {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            #else
+            HStack(spacing: 0) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            #endif
+
+        case "VSplitView", "macos::VSplitView":
+            #if os(macOS)
+            VSplitView {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            #else
+            VStack(spacing: 0) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            #endif
+
+        case "Table", "macos::Table":
+            Table(children) {
+                TableColumn(attrs["title"] ?? "") { row in
+                    YuaiNodeView(host: host, node: row)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "SettingsLink", "macos::SettingsLink":
+            #if os(macOS)
+            SettingsLink {
+                if children.isEmpty {
+                    Text(attrs["label"] ?? "Settings")
+                } else {
+                    ForEach(children) { child in
+                        YuaiNodeView(host: host, node: child)
+                    }
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            #else
+            Button(attrs["label"] ?? inlineText(children)) {
+                host.sendUserEvent(nodeId: node.id, event: "click")
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            #endif
+
+        case "MenuBarExtra", "macos::MenuBarExtra":
+            Menu {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            } label: {
+                if let sysImg = attrs["systemImage"], !sysImg.isEmpty {
+                    Label(attrs["title"] ?? "", systemImage: sysImg)
+                } else {
+                    Text(attrs["title"] ?? "")
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "Inspector", "macos::Inspector":
+            let inspectorNodes = children.filter { $0.attrs?["slot"] == "inspector" }
+            let mainNodes = children.filter { $0.attrs?["slot"] != "inspector" }
+            YuaiInspectorView(
+                presented: attrs["presented"] == "true",
+                onDismiss: { host.sendUserEvent(nodeId: node.id, event: "dismiss") },
+                content: {
+                    ForEach(mainNodes) { child in
+                        YuaiNodeView(host: host, node: child)
+                    }
+                },
+                inspector: {
+                    ForEach(inspectorNodes) { child in
+                        YuaiNodeView(host: host, node: child)
+                    }
+                }
+            )
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "PasteButton", "macos::PasteButton":
+            PasteButton(payloadType: String.self) { items in
+                host.sendUserEvent(nodeId: node.id, event: "paste", payload: items.first ?? "")
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "RenameButton", "macos::RenameButton":
+            RenameButton()
+                .renameAction {
+                    host.sendUserEvent(nodeId: node.id, event: "rename")
+                }
+                .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
         case "VStack", "ios::VStack", "Column":
             let isClickable = events.contains("click")
@@ -889,5 +1310,233 @@ private struct OptionalA11yHint: ViewModifier {
     let hint: String?
     func body(content: Content) -> some View {
         if let hint, !hint.isEmpty { content.accessibilityHint(hint) } else { content }
+    }
+}
+
+private extension YuaiNode {
+    var yuaiOutlineChildren: [YuaiNode]? {
+        let items = children ?? []
+        return items.isEmpty ? nil : items
+    }
+}
+
+private struct YuaiDatePickerView: View {
+    let label: String
+    let value: String
+    let displayedComponents: String
+    let onChange: (String) -> Void
+    @State private var selection: Date = Date()
+
+    private static let isoFormatter: ISO8601DateFormatter = {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime]
+        return f
+    }()
+
+    private var components: DatePickerComponents {
+        switch displayedComponents {
+        case "hourAndMinute", "time": return [.hourAndMinute]
+        case "dateAndTime", "both": return [.date, .hourAndMinute]
+        default: return [.date]
+        }
+    }
+
+    var body: some View {
+        DatePicker(label, selection: $selection, displayedComponents: components)
+            .onAppear {
+                if let parsed = Self.isoFormatter.date(from: value) { selection = parsed }
+            }
+            .onChange(of: value) { _, newValue in
+                if let parsed = Self.isoFormatter.date(from: newValue), parsed != selection {
+                    selection = parsed
+                }
+            }
+            .onChange(of: selection) { _, newDate in
+                let formatted = Self.isoFormatter.string(from: newDate)
+                if formatted != value { onChange(formatted) }
+            }
+    }
+}
+
+private struct YuaiColorPickerView: View {
+    let label: String
+    let value: String
+    let supportsOpacity: Bool
+    let colorResolver: (String?) -> Color?
+    let onChange: (String) -> Void
+    @State private var selection: Color = .primary
+
+    var body: some View {
+        ColorPicker(label, selection: $selection, supportsOpacity: supportsOpacity)
+            .onAppear {
+                if let c = colorResolver(value) { selection = c }
+            }
+            .onChange(of: value) { _, newValue in
+                if let c = colorResolver(newValue) { selection = c }
+            }
+            .onChange(of: selection) { _, newColor in
+                onChange(newColor.description)
+            }
+    }
+}
+
+private struct YuaiSheetView<Content: View>: View {
+    let presented: Bool
+    let onDismiss: () -> Void
+    @ViewBuilder let sheetContent: () -> Content
+    @State private var isPresented: Bool = false
+
+    var body: some View {
+        Color.clear
+            .frame(width: 0, height: 0)
+            .onAppear { isPresented = presented }
+            .onChange(of: presented) { _, next in
+                if isPresented != next { isPresented = next }
+            }
+            .sheet(isPresented: $isPresented, onDismiss: onDismiss) {
+                sheetContent()
+            }
+    }
+}
+
+private struct YuaiFullScreenCoverView<Content: View>: View {
+    let presented: Bool
+    let onDismiss: () -> Void
+    @ViewBuilder let coverContent: () -> Content
+    @State private var isPresented: Bool = false
+
+    var body: some View {
+        #if os(iOS)
+        Color.clear
+            .frame(width: 0, height: 0)
+            .onAppear { isPresented = presented }
+            .onChange(of: presented) { _, next in
+                if isPresented != next { isPresented = next }
+            }
+            .fullScreenCover(isPresented: $isPresented, onDismiss: onDismiss) {
+                coverContent()
+            }
+        #else
+        YuaiSheetView(presented: presented, onDismiss: onDismiss, sheetContent: coverContent)
+        #endif
+    }
+}
+
+private struct YuaiPopoverView<Anchor: View, PopoverContent: View>: View {
+    let presented: Bool
+    let onDismiss: () -> Void
+    @ViewBuilder let anchor: () -> Anchor
+    @ViewBuilder let popoverContent: () -> PopoverContent
+    @State private var isPresented: Bool = false
+
+    var body: some View {
+        anchor()
+            .onAppear { isPresented = presented }
+            .onChange(of: presented) { _, next in
+                if isPresented != next { isPresented = next }
+            }
+            .onChange(of: isPresented) { _, next in
+                if !next && presented { onDismiss() }
+            }
+            .popover(isPresented: $isPresented) {
+                popoverContent()
+            }
+    }
+}
+
+private struct YuaiAlertView<Actions: View>: View {
+    let presented: Bool
+    let title: String
+    let message: String
+    let onDismiss: () -> Void
+    @ViewBuilder let actions: () -> Actions
+    @State private var isPresented: Bool = false
+
+    var body: some View {
+        Color.clear
+            .frame(width: 0, height: 0)
+            .onAppear { isPresented = presented }
+            .onChange(of: presented) { _, next in
+                if isPresented != next { isPresented = next }
+            }
+            .onChange(of: isPresented) { _, next in
+                if !next && presented { onDismiss() }
+            }
+            .alert(title, isPresented: $isPresented) {
+                actions()
+            } message: {
+                if !message.isEmpty { Text(message) }
+            }
+    }
+}
+
+private struct YuaiConfirmationDialogView<Actions: View>: View {
+    let presented: Bool
+    let title: String
+    let message: String
+    let onDismiss: () -> Void
+    @ViewBuilder let actions: () -> Actions
+    @State private var isPresented: Bool = false
+
+    var body: some View {
+        Color.clear
+            .frame(width: 0, height: 0)
+            .onAppear { isPresented = presented }
+            .onChange(of: presented) { _, next in
+                if isPresented != next { isPresented = next }
+            }
+            .onChange(of: isPresented) { _, next in
+                if !next && presented { onDismiss() }
+            }
+            .confirmationDialog(title, isPresented: $isPresented) {
+                actions()
+            } message: {
+                if !message.isEmpty { Text(message) }
+            }
+    }
+}
+
+private struct YuaiInspectorView<MainContent: View, InspectorContent: View>: View {
+    let presented: Bool
+    let onDismiss: () -> Void
+    @ViewBuilder let content: () -> MainContent
+    @ViewBuilder let inspector: () -> InspectorContent
+    @State private var isPresented: Bool = false
+
+    var body: some View {
+        content()
+            .onAppear { isPresented = presented }
+            .onChange(of: presented) { _, next in
+                if isPresented != next { isPresented = next }
+            }
+            .onChange(of: isPresented) { _, next in
+                if !next && presented { onDismiss() }
+            }
+            .inspector(isPresented: $isPresented) {
+                inspector()
+            }
+    }
+}
+
+private struct YuaiPhotosPickerView: View {
+    let label: String
+    let maxSelectionCount: Int?
+    let onSelect: ([String]) -> Void
+    #if canImport(PhotosUI)
+    @State private var selection: [PhotosPickerItem] = []
+    #endif
+
+    var body: some View {
+        #if canImport(PhotosUI)
+        PhotosPicker(selection: $selection, maxSelectionCount: maxSelectionCount) {
+            Text(label)
+        }
+        .onChange(of: selection) { _, items in
+            let ids = items.compactMap { $0.itemIdentifier }
+            onSelect(ids)
+        }
+        #else
+        Button(label) { onSelect([]) }
+        #endif
     }
 }
