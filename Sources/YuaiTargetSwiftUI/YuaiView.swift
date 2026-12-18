@@ -101,8 +101,19 @@ private struct YuaiNodeView: View {
                 .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
                 .accessibilityAddTraits(.isHeader)
 
-        case "Input", "input":
+        case "Input", "input", "TextField", "ios::TextField":
             YuaiInputView(
+                placeholder: attrs["placeholder"] ?? attrs["prompt"] ?? "",
+                value: attrs["value"] ?? attrs["text"] ?? "",
+                onInput: { newValue in
+                    host.sendUserEvent(nodeId: node.id, event: "input", payload: newValue)
+                }
+            )
+            .modifier(YuaiTextStyle(style: style, isMono: false, colorResolver: mapColor))
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "SecureField", "ios::SecureField":
+            YuaiSecureInputView(
                 placeholder: attrs["placeholder"] ?? "",
                 value: attrs["value"] ?? "",
                 onInput: { newValue in
@@ -112,10 +123,10 @@ private struct YuaiNodeView: View {
             .modifier(YuaiTextStyle(style: style, isMono: false, colorResolver: mapColor))
             .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
-        case "Textarea", "textarea":
+        case "Textarea", "textarea", "TextEditor", "ios::TextEditor":
             YuaiTextareaView(
                 placeholder: attrs["placeholder"] ?? "",
-                value: attrs["value"] ?? "",
+                value: attrs["value"] ?? attrs["text"] ?? "",
                 onInput: { newValue in
                     host.sendUserEvent(nodeId: node.id, event: "input", payload: newValue)
                 }
@@ -123,7 +134,7 @@ private struct YuaiNodeView: View {
             .modifier(YuaiTextStyle(style: style, isMono: false, colorResolver: mapColor))
             .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
 
-        case "Select", "select":
+        case "Select", "select", "Picker", "ios::Picker":
             let options: [(String, String)] = children.compactMap { child in
                 guard child.tag == "Option" || child.tag == "option" else { return nil }
                 let label = inlineText(child.children ?? [])
@@ -245,6 +256,158 @@ private struct YuaiNodeView: View {
             Text(inlineText(children))
                 .modifier(YuaiTextStyle(style: style, isMono: isMono, colorResolver: mapColor))
                 .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "Label", "ios::Label":
+            if let sysImg = attrs["systemImage"], !sysImg.isEmpty {
+                Label(attrs["title"] ?? inlineText(children), systemImage: sysImg)
+                    .modifier(YuaiTextStyle(style: style, isMono: false, colorResolver: mapColor))
+                    .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            } else {
+                Text(attrs["title"] ?? inlineText(children))
+                    .modifier(YuaiTextStyle(style: style, isMono: false, colorResolver: mapColor))
+                    .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            }
+
+        case "Image", "ios::Image":
+            if let sysName = attrs["systemName"], !sysName.isEmpty {
+                Image(systemName: sysName)
+                    .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            } else if let name = attrs["name"] ?? attrs["src"], !name.isEmpty {
+                Image(name)
+                    .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            }
+
+        case "Link", "ios::Link":
+            if let raw = attrs["destination"] ?? attrs["href"], let url = URL(string: raw) {
+                Link(attrs["title"] ?? inlineText(children), destination: url)
+                    .modifier(YuaiTextStyle(style: style, isMono: false, colorResolver: mapColor))
+                    .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            }
+
+        case "ProgressView", "ios::ProgressView":
+            if let v = attrs["value"].flatMap(Double.init), let t = attrs["total"].flatMap(Double.init), t > 0 {
+                ProgressView(value: v, total: t)
+                    .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            } else {
+                ProgressView()
+                    .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            }
+
+        case "Slider", "ios::Slider":
+            YuaiSliderView(
+                value: attrs["value"].flatMap(Double.init) ?? 0,
+                minVal: attrs["min"].flatMap(Double.init) ?? 0,
+                maxVal: attrs["max"].flatMap(Double.init) ?? 1,
+                onChange: { v in host.sendUserEvent(nodeId: node.id, event: "change", payload: v) }
+            )
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "Stepper", "ios::Stepper":
+            YuaiStepperView(
+                label: attrs["label"] ?? inlineText(children),
+                value: attrs["value"].flatMap(Double.init) ?? 0,
+                step: attrs["step"].flatMap(Double.init) ?? 1,
+                onChange: { v in host.sendUserEvent(nodeId: node.id, event: "change", payload: v) }
+            )
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "ZStack", "ios::ZStack":
+            ZStack {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "LazyVStack", "ios::LazyVStack":
+            LazyVStack(alignment: parseHorizontalAlignment(style["align-items"]), spacing: parsePt(style["gap"]) ?? 0) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "LazyHStack", "ios::LazyHStack":
+            LazyHStack(alignment: parseVerticalAlignment(style["align-items"]), spacing: parsePt(style["gap"]) ?? 0) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "Group", "ios::Group":
+            Group {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+
+        case "GroupBox", "ios::GroupBox":
+            GroupBox(attrs["label"] ?? "") {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "DisclosureGroup", "ios::DisclosureGroup":
+            DisclosureGroup(attrs["label"] ?? "") {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "TabView", "ios::TabView":
+            TabView {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "Menu", "ios::Menu":
+            Menu(attrs["label"] ?? "") {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "Grid", "ios::Grid":
+            Grid(horizontalSpacing: parsePt(style["column-gap"] ?? style["gap"]) ?? 0, verticalSpacing: parsePt(style["row-gap"] ?? style["gap"]) ?? 0) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "GridRow", "ios::GridRow":
+            GridRow {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+
+        case "LabeledContent", "ios::LabeledContent":
+            LabeledContent(attrs["label"] ?? "") {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+
+        case "VStack", "ios::VStack", "Column":
+            let isClickable = events.contains("click")
+            VStack(alignment: parseHorizontalAlignment(style["align-items"]), spacing: parsePt(style["gap"]) ?? 0) {
+                ForEach(children) { child in
+                    YuaiNodeView(host: host, node: child)
+                }
+            }
+            .modifier(YuaiContainerStyle(style: style, colorResolver: mapColor))
+            .modifier(OptionalTapGesture(enabled: isClickable) {
+                host.sendUserEvent(nodeId: node.id, event: "click")
+            })
 
         default:
             if children.count == 1,
@@ -371,6 +534,62 @@ private struct YuaiInputView: View {
             }
             .onChange(of: localText) { _, newValue in
                 if newValue != value { onInput(newValue) }
+            }
+    }
+}
+
+private struct YuaiSecureInputView: View {
+    let placeholder: String
+    let value: String
+    let onInput: (String) -> Void
+    @State private var localText: String = ""
+
+    var body: some View {
+        SecureField(placeholder, text: $localText)
+            .onAppear { localText = value }
+            .onChange(of: value) { _, newValue in
+                if localText != newValue { localText = newValue }
+            }
+            .onChange(of: localText) { _, newValue in
+                if newValue != value { onInput(newValue) }
+            }
+    }
+}
+
+private struct YuaiSliderView: View {
+    let value: Double
+    let minVal: Double
+    let maxVal: Double
+    let onChange: (Double) -> Void
+    @State private var localValue: Double = 0
+
+    var body: some View {
+        Slider(value: $localValue, in: minVal...max(maxVal, minVal + 0.001))
+            .onAppear { localValue = value }
+            .onChange(of: value) { _, newValue in
+                if localValue != newValue { localValue = newValue }
+            }
+            .onChange(of: localValue) { _, newValue in
+                if newValue != value { onChange(newValue) }
+            }
+    }
+}
+
+private struct YuaiStepperView: View {
+    let label: String
+    let value: Double
+    let step: Double
+    let onChange: (Double) -> Void
+    @State private var localValue: Double = 0
+
+    var body: some View {
+        Stepper(label, value: $localValue, step: step)
+            .onAppear { localValue = value }
+            .onChange(of: value) { _, newValue in
+                if localValue != newValue { localValue = newValue }
+            }
+            .onChange(of: localValue) { _, newValue in
+                if newValue != value { onChange(newValue) }
             }
     }
 }
